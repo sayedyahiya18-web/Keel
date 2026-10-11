@@ -1,0 +1,29 @@
+{
+  "session_recording_batch": "SR-2026-W42",
+  "total_sessions_analyzed": 1420,
+  "rage_click_incidents": 312,
+  "dead_clicks_count": 489,
+  "funnel_interaction_log": [
+    {
+      "step": "step_1_email_submit",
+      "avg_time_spent_seconds": 12.4,
+      "rage_click_rate": "0.4%",
+      "success_rate": "98.2%"
+    },
+    {
+      "step": "step_2_role_select",
+      "avg_time_spent_seconds": 8.1,
+      "rage_click_rate": "0.8%",
+      "success_rate": "96.4%"
+    },
+    {
+      "step": "step_3_otp_phone_input",
+      "avg_time_spent_seconds": 44.8,
+      "rage_click_rate": "18.4%",
+      "dead_click_target": "button#btn-verify-otp",
+      "friction_flag": "AUTOFOCUS_INPUT_LOCK",
+      "success_rate": "68.8%",
+      "abandonment_rate": "31.2%"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+request_id,submitted_date,requester_role,feature_title,description,business_value,votes,status
+FR-001,2026-09-15,Parent,Automated fee reminders,Send reminders before and after fee due dates.,Fewer missed payments and fewer support queries.,124,Under Review
+FR-002,2026-09-18,Teacher,Bulk attendance marking,Mark an entire class present and edit exceptions.,Save teacher time during morning attendance.,98,Planned
+FR-003,2026-09-20,Student,Exam timetable export,Download exam schedule as PDF or calendar file.,Help students plan revision.,76,Under Review
+FR-004,2026-09-24,School Admin,Transport tracking,Show bus route and estimated arrival to guardians.,Improve parent confidence and reduce calls.,64,Backlog
+FR-005,2026-09-29,Principal,Performance dashboard,Compare attendance and academic performance by class.,Support evidence-based school planning.,53,Backlog

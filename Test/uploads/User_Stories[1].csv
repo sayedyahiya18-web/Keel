@@ -1,0 +1,11 @@
+Requirement ID,Title,Category,Priority,Acceptance Criteria
+PAY-001,Successful card payment,Functional,P1,Valid card and positive order amount should produce a successful payment and transaction reference.
+PAY-002,Invalid card details,Negative,P1,Invalid card number and expired card must be rejected without a charge.
+PAY-003,UPI payment success,Functional,P1,Valid staging UPI ID should mark the order paid after provider confirmation.
+PAY-004,Payment retry,Regression,P1,A declined payment can be retried without duplicating the order.
+PAY-005,Idempotency,API,P0,Repeated submissions with the same idempotency key must create at most one charge.
+PAY-006,Provider timeout,Edge Case,P1,Timeout remains Pending/Unknown until reconciliation; never assume success.
+PAY-007,Refund limits,Functional,P1,Refund amount cannot exceed captured amount less prior refunds.
+PAY-008,Webhook signature,Security,P0,Invalid or missing webhook signatures must be rejected without state mutation.
+PAY-009,API authentication,Security,P0,Missing or invalid credentials return authorization errors and do not mutate state.
+PAY-010,Audit trail,API,P2,Each attempt records traceable metadata while masking sensitive data.

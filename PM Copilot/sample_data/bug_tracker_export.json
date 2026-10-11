@@ -1,0 +1,57 @@
+[
+  {
+    "issue_id": "BUG-101",
+    "title": "Onboarding wizard Step 4 freezes on mobile web and slow connections",
+    "severity": "Critical",
+    "category": "Onboarding",
+    "status": "Open",
+    "occurrences": 89,
+    "last_reported": "2026-10-10T14:32:00Z",
+    "affected_device": "Mobile Web",
+    "stack_trace": "TimeoutException: network socket stall on step 4 payload delivery"
+  },
+  {
+    "issue_id": "BUG-102",
+    "title": "CSV export fails with 500 error when dataset exceeds 500 rows",
+    "severity": "High",
+    "category": "Data Export",
+    "status": "Open",
+    "occurrences": 34,
+    "last_reported": "2026-10-09T18:15:00Z",
+    "affected_device": "All",
+    "stack_trace": "InternalServerError: memory buffer overflow during CSV stream formatting"
+  },
+  {
+    "issue_id": "BUG-103",
+    "title": "Search filter parameters reset to default when switching between tabs",
+    "severity": "Medium",
+    "category": "Navigation",
+    "status": "Open",
+    "occurrences": 21,
+    "last_reported": "2026-10-08T11:20:00Z",
+    "affected_device": "Desktop",
+    "stack_trace": "StateUnmountError: router query params cleared on tab toggle"
+  },
+  {
+    "issue_id": "BUG-104",
+    "title": "The 6-step signup wizard takes way too long for enterprise users",
+    "severity": "Medium",
+    "category": "Onboarding",
+    "status": "In Progress",
+    "occurrences": 41,
+    "last_reported": "2026-10-07T09:44:00Z",
+    "affected_device": "Desktop & Mobile",
+    "stack_trace": "TelemetryAlert: 62% dropoff registered at step 5 domain verification"
+  },
+  {
+    "issue_id": "BUG-105",
+    "title": "Export to CSV is missing column headers when filtered by date",
+    "severity": "Low",
+    "category": "Data Export",
+    "status": "Open",
+    "occurrences": 15,
+    "last_reported": "2026-10-06T16:05:00Z",
+    "affected_device": "All",
+    "stack_trace": "HeaderParserWarning: skipHeaders flag inadvertently enabled when dateFilter active"
+  }
+]

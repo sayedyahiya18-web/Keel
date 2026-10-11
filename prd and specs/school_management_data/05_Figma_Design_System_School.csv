@@ -1,0 +1,6 @@
+design_id,screen_or_component,component_type,design_spec,interaction,accessibility_requirement,status
+DS-001,Login,Screen,"School logo, email/ID field, password field, role-aware entry",Show validation errors inline,Labels for all inputs; keyboard navigation,Approved
+DS-002,Admin Dashboard,Screen,"Summary cards for students, staff, attendance, fees",Cards link to filtered detail views,Charts include text summaries,In Review
+DS-003,Attendance Register,Screen,Student rows with status selector and save action,Bulk mark present; individual override,Status not conveyed by color alone,Approved
+DS-004,Fee Invoice Card,Component,"Amount due, due date, status, download receipt",Open invoice details,Readable status text and contrast,Draft
+DS-005,Announcement Composer,Screen,"Audience selector, message editor, preview",Confirm before sending to guardians,Clear focus order and error messages,Draft

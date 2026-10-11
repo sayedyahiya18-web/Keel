@@ -1,0 +1,29 @@
+[
+  {
+    "id": "BUG-301",
+    "title": "Onboarding wizard Step 4 freezes on mobile web and slow connections",
+    "severity": "Critical",
+    "component": "Onboarding",
+    "reported_count": 89,
+    "status": "Open",
+    "description": "Validation API timeout causes infinite spinner on Step 4 survey submission."
+  },
+  {
+    "id": "BUG-302",
+    "title": "CSV export fails with 500 error when dataset exceeds 500 rows",
+    "severity": "High",
+    "component": "Exports",
+    "reported_count": 34,
+    "status": "In Progress",
+    "description": "Memory limit exceeded during CSV generation; no user-facing recovery guidance."
+  },
+  {
+    "id": "BUG-303",
+    "title": "Search filter parameters reset to default when switching between tabs",
+    "severity": "Medium",
+    "component": "Dashboard",
+    "reported_count": 21,
+    "status": "Open",
+    "description": "URL query parameters are not synced with active UI state."
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "board": "Keel Public & Customer Roadmap",
+  "generated_at": "2026-10-09T08:00:00Z",
+  "top_requests": [
+    {
+      "rank": 1,
+      "title": "Google 1-Tap & Apple Sign-In OAuth Support",
+      "category": "Authentication",
+      "upvotes": 384,
+      "status": "Planned for Sprint 36",
+      "impact": "Reduces signup friction and eliminates SMS delivery costs."
+    },
+    {
+      "rank": 2,
+      "title": "Allow skipping phone verification during 14-day trial",
+      "category": "Onboarding",
+      "upvotes": 298,
+      "status": "Under Active Review",
+      "impact": "Predicted to recover ~18% mobile verification drop-off."
+    },
+    {
+      "rank": 3,
+      "title": "Passwordless Magic Link SSO for Okta / Azure AD",
+      "category": "Enterprise Security",
+      "upvotes": 215,
+      "status": "Planned",
+      "impact": "Unblocks 12 pending enterprise pipeline deals."
+    }
+  ]
+}

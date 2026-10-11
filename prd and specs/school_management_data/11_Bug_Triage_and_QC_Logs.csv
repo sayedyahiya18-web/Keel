@@ -1,0 +1,6 @@
+bug_id,reported_date,module,title,description,severity,environment,status,assigned_team
+BUG-001,2026-10-01,Login,Valid users cannot log in,Login returns a generic error for some guardian accounts.,Critical,Production - Mobile Web,Open,Identity Team
+BUG-002,2026-10-02,Fees,Payment marked pending after success,Gateway success callback is not reflected in invoice status.,Critical,Production,In Progress,Payments Team
+BUG-003,2026-10-03,Attendance,Attendance list duplicates students,Some students appear twice after changing class filter.,High,Staging - Desktop,Open,Web Team
+BUG-004,2026-10-04,Timetable,Timetable shows wrong room,Room assignment does not refresh after schedule edit.,Medium,Staging,In Progress,Academic Systems Team
+BUG-005,2026-10-05,Admissions,Document upload error,PDF upload fails for files larger than 5 MB.,Medium,Production - Desktop,Resolved,Admissions Team

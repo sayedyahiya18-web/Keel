@@ -1,0 +1,26 @@
+{
+  "qa_run_id": "QA-REGRESSION-SUITE-V18",
+  "execution_timestamp": "2026-10-08T22:15:00Z",
+  "environment": "Staging Canary",
+  "total_test_cases": 144,
+  "passed_tests": 142,
+  "failed_tests": 2,
+  "defects": [
+    {
+      "ticket": "ONB-104",
+      "severity": "P0 Blocker",
+      "platform": "iOS Safari 17.4",
+      "summary": "Touch event on SMS autofill bar freezes DOM input listener, preventing form submission.",
+      "repro_rate": "88%",
+      "fix_status": "PR #418 opened by Alex Rivera"
+    },
+    {
+      "ticket": "ONB-108",
+      "severity": "P1 High",
+      "platform": "All Mobile Web",
+      "summary": "Auth0 504 Gateway Timeout not caught by frontend error boundary, causing white screen.",
+      "repro_rate": "12%",
+      "fix_status": "In Review by Elena Rostova"
+    }
+  ]
+}

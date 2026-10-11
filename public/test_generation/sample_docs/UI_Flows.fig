@@ -1,0 +1,60 @@
+{
+  "format": "figma_export_v1",
+  "file_name": "UI_Flows_Checkout_v3.fig",
+  "screens": [
+    {
+      "name": "Checkout - Payment Details",
+      "components": [
+        "Header",
+        "OrderSummary",
+        "CardNumberInput",
+        "ExpiryInput",
+        "CVVInput",
+        "SubmitPayButton"
+      ],
+      "actions": [
+        "Enter Card Info",
+        "Click Pay Now"
+      ]
+    },
+    {
+      "name": "3D Secure Challenge Modal",
+      "components": [
+        "BankLogo",
+        "OTPInputField",
+        "ResendTimer",
+        "ConfirmButton",
+        "CancelLink"
+      ],
+      "actions": [
+        "Enter OTP 123456",
+        "Submit Verification"
+      ]
+    },
+    {
+      "name": "Payment Status - Success",
+      "components": [
+        "SuccessCheckmarkIcon",
+        "OrderNumberDisplay",
+        "DownloadReceiptButton",
+        "ReturnToShopLink"
+      ],
+      "actions": [
+        "View Invoice",
+        "Continue"
+      ]
+    },
+    {
+      "name": "Payment Status - Failure & Retry",
+      "components": [
+        "ErrorAlertBanner",
+        "RetryPaymentButton",
+        "ChangePaymentMethodButton"
+      ],
+      "actions": [
+        "Click Retry",
+        "Switch to UPI"
+      ]
+    }
+  ]
+}

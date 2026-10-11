@@ -1,0 +1,5 @@
+telemetry_id,endpoint,module,metric,baseline_value,current_value,unit,status,error_rate_pct,uptime_pct
+TEL-301,/api/v2/payments/callback,Payment,Latency P95,180,215,ms,Warning,0.5,99.95
+TEL-302,/api/v2/auth/guardian/login,Authentication,Response Time,140,132,ms,Healthy,0.2,99.98
+TEL-303,/api/v2/attendance/bulk-save,Attendance,Response Time,290,265,ms,Healthy,0.4,99.96
+TEL-304,/api/v2/reports/gradebook,Reports,Response Time,650,590,ms,Healthy,0.1,99.99

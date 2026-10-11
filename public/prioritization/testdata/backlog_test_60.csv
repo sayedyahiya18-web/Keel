@@ -1,0 +1,61 @@
+﻿issue_id,title,description,category,impact,urgency,reach,confidence,effort,status,due_date
+SEC-001,Remote code execution in image processing endpoint,Unauthenticated requests can execute attacker-controlled code on production workers.,Security,98,98,90,92,55,Open,2026-10-08
+SEC-002,Refresh tokens remain valid after password reset,Stolen refresh tokens continue to access accounts after a password reset.,Security,88,85,72,88,30,Open,2026-10-18
+SEC-003,Rate limit missing on password reset endpoint,Repeated requests can trigger account recovery messages and service abuse.,Security,72,75,65,85,20,Open,2026-10-20
+SEC-004,Rotate expired TLS certificate on legacy webhook,Certificate expires soon; partner callbacks may fail if rotation is missed.,Security,70,78,40,95,10,In Progress,2026-10-12
+INC-001,Checkout gateway crashes intermittently,Payment requests fail during traffic spikes; recovery requires restarting a worker.,Reliability,92,92,82,90,45,Open,2026-10-11
+INC-002,Background job queue grows without draining,Asynchronous invoice and email jobs are delayed by a growing queue.,Reliability,78,82,70,88,35,Open,2026-10-15
+INC-003,Search API p95 latency exceeds SLO,Search response time is above the 500 ms service objective for high-traffic tenants.,Performance,76,78,85,90,50,Investigating,2026-10-22
+INC-004,Intermittent 502 responses from reporting API,A subset of reporting requests fail behind the load balancer.,Reliability,68,65,45,75,25,Open,2026-10-25
+DATA-001,Duplicate invoice generation after retry,A retry can create a second invoice for the same order.,Data Integrity,94,86,60,91,40,Open,2026-10-13
+DATA-002,CSV export truncates non-ASCII customer names,Names containing certain Unicode characters are truncated in exports.,Data Integrity,55,52,22,95,15,Open,2026-11-05
+DATA-003,Historical dashboard totals differ from ledger,Monthly dashboard aggregates disagree with ledger totals for a small set of accounts.,Data Integrity,82,70,35,78,60,Open,2026-10-17
+DATA-004,Timezone conversion shifts scheduled reports,Reports scheduled near midnight can be assigned to the wrong date.,Data Integrity,62,60,28,82,30,Open,2026-11-12
+COMP-001,Compliance evidence package due this week,Required audit evidence must be submitted before the regulatory review.,Compliance,80,92,55,95,25,Open,2026-10-09
+COMP-002,Retention policy not applied to archived exports,Archived exports exceed the configured retention period for some tenants.,Compliance,85,72,48,80,45,Open,2026-10-30
+COMP-003,Add audit log entry for administrator role changes,Administrator permission changes currently lack a searchable audit record.,Compliance,76,65,68,90,35,Open,2026-11-06
+COMP-004,Update privacy notice for new analytics event,Documentation needs to reflect a newly introduced analytics event.,Compliance,45,48,18,92,12,Backlog,2026-11-20
+PAY-001,Refund flow fails for partially captured payments,Refunds can remain pending after a partial capture.,Payments,90,86,42,87,50,Open,2026-10-14
+PAY-002,Payment receipt email uses wrong currency symbol,Receipt formatting shows the default currency instead of the order currency.,Payments,48,50,25,95,10,Open,2026-11-10
+PAY-003,Webhook retries are not idempotent,Repeated partner callbacks may apply the same payment update twice.,Payments,88,80,60,86,42,Open,2026-10-19
+PAY-004,Add downloadable monthly billing statement,Finance teams request a PDF statement for each billing period.,Feature,60,42,38,82,55,Backlog,2026-12-01
+AUTH-001,SSO login loops for users with multiple organizations,Some enterprise users are redirected repeatedly when switching organizations.,Authentication,78,78,48,84,35,Open,2026-10-16
+AUTH-002,MFA recovery codes cannot be regenerated,Users who exhaust recovery codes must contact support to regain access.,Authentication,65,58,30,78,25,Open,2026-11-03
+AUTH-003,Session timeout warning is not announced to screen readers,Screen-reader users may miss the warning before their session expires.,Accessibility,52,48,16,88,20,Open,2026-11-15
+UX-001,Keyboard focus disappears in modal after validation error,Keyboard-only users cannot reliably determine which field is active.,Accessibility,58,55,22,92,18,Open,2026-11-01
+UX-002,Add dark mode to admin dashboard,Several customers requested an optional dark theme for night work.,Feature,38,25,28,70,35,Backlog,2026-12-15
+UX-003,Improve empty state for first-time project setup,New users do not understand how to create their first project.,UX,54,38,45,80,25,Backlog,2026-11-25
+UX-004,Reduce steps in invite-member workflow,Admins need fewer steps to invite teammates to a workspace.,UX,61,44,50,78,35,Backlog,2026-12-10
+API-001,Breaking API change lacks version negotiation,Older integrations may fail after the planned response-schema change.,API,83,78,58,82,65,Open,2026-10-21
+API-002,Document pagination limits for public API,Developers cannot find the maximum page size in the API reference.,Documentation,35,28,32,96,10,Backlog,2026-12-20
+API-003,Webhook signature validation example is incorrect,The published example may lead integrators to validate signatures incorrectly.,Documentation,72,58,45,75,15,Open,2026-11-02
+MOB-001,App crashes on launch for older Android devices,A crash affects a subset of devices running the minimum supported Android version.,Mobile,84,82,32,86,50,Open,2026-10-12
+MOB-002,Push notifications arrive twice on reconnect,Reconnect handling can schedule duplicate notifications.,Mobile,58,55,42,82,25,Open,2026-11-04
+MOB-003,Improve image compression before upload,Large images increase upload time and mobile data usage.,Performance,46,36,38,88,30,Backlog,2026-12-05
+OPS-001,Database storage forecast exceeds safe capacity in 14 days,Current growth trends indicate storage may reach capacity within two weeks.,Operations,86,88,100,92,55,Open,2026-10-17
+OPS-002,Restore drill has not been completed this quarter,Disaster-recovery readiness has not been verified in the current quarter.,Operations,78,72,100,90,40,Open,2026-10-28
+OPS-003,Rotate staging environment credentials,Staging credentials are due for routine rotation.,Operations,42,42,12,98,8,Open,2026-11-12
+OPS-004,CI pipeline intermittently fails dependency install,Builds sometimes fail while resolving a transitive dependency.,Developer Experience,58,58,75,82,20,Open,2026-10-27
+BIZ-001,Enterprise export requires a custom date range,Three enterprise prospects require a custom date range before renewal decisions.,Feature,74,68,45,72,35,Backlog,2026-11-08
+BIZ-002,Add saved filters to issue list,Users repeatedly recreate the same filters for weekly reviews.,Feature,52,38,60,86,25,Backlog,2026-12-02
+BIZ-003,Add bulk archive for completed projects,Workspace admins need to archive several old projects at once.,Feature,40,30,35,90,20,Backlog,2026-12-18
+SUP-001,Customers cannot download attachments larger than 20 MB,The download service returns an error for large attachments.,Customer Support,72,75,42,87,35,Open,2026-10-18
+SUP-002,Support ticket search ignores exact phrase quotes,Quoted phrase searches return unrelated tickets.,Customer Support,44,38,28,80,18,Open,2026-11-16
+SUP-003,Clarify error message when invitation has expired,Expired invitations show a generic server error instead of next steps.,Customer Support,38,32,22,94,8,Backlog,2026-12-10
+AN-001,Analytics event fires twice on checkout success,Duplicate events inflate conversion counts in the analytics dashboard.,Analytics,70,62,80,85,22,Open,2026-10-20
+AN-002,New dashboard metric has no agreed definition,Teams disagree on whether cancelled orders count in the metric.,Analytics,60,52,65,55,15,Open,2026-11-07
+AN-003,Remove unused analytics event from onboarding,An obsolete event adds noise to onboarding reports.,Analytics,28,22,18,92,8,Backlog,2026-12-22
+INT-001,CRM sync overwrites newer customer address,A delayed sync can replace a newer address with stale data.,Integration,82,76,35,80,45,Open,2026-10-19
+INT-002,Retry failed calendar sync automatically,Users must manually retry transient calendar synchronization failures.,Integration,48,44,32,84,20,Backlog,2026-11-21
+INT-003,Add support for a second CRM provider,A potential partner requested an additional CRM integration.,Feature,56,40,25,60,80,Backlog,2027-01-15
+DOC-001,Setup guide references a removed settings page,New users cannot follow the setup guide because one page no longer exists.,Documentation,42,34,38,92,10,Open,2026-11-14
+DOC-002,Document webhook retry policy,Integrators need to know retry timing and maximum attempts.,Documentation,46,38,30,94,12,Backlog,2026-11-28
+PERF-001,Memory usage grows during long-running report generation,Workers gradually consume more memory and may be restarted under sustained load.,Performance,80,78,72,78,65,Open,2026-10-23
+PERF-002,Cache invalidation causes stale product prices,Some users see outdated prices briefly after catalog updates.,Performance,75,72,60,82,38,Open,2026-10-16
+PERF-003,Reduce bundle size by lazy-loading settings screens,Initial page load could be improved by loading settings only when requested.,Performance,42,30,58,90,28,Backlog,2026-12-12
+FIN-001,Tax calculation rounds incorrectly at currency boundary,Rounding differences can produce a one-cent discrepancy on some invoices.,Finance,88,78,48,86,30,Open,2026-10-14
+FIN-002,Monthly revenue report excludes refunded transactions,Revenue totals do not consistently account for refunded transactions.,Finance,84,72,38,80,35,Open,2026-10-25
+FIN-003,Add a quarterly budget export,Finance users requested an export to support quarterly planning.,Feature,48,32,25,78,30,Backlog,2026-12-30
+PROJ-001,Clarify ownership of deprecated endpoint removal,The endpoint removal has no assigned owner or agreed migration date.,Planning,50,45,30,55,18,Open,2026-11-09
+PROJ-002,Clean up unused feature flags,Several obsolete flags remain in the codebase but do not affect users.,Chore,22,18,12,95,12,Backlog,2027-01-10
+ML-001,Flag anomalous spikes in failed login attempts,Security operations want an alert when failed login attempts rise sharply for a tenant; threshold and false-positive trade-offs need review.,Security Analytics,68,62,52,72,28,Backlog,2026-11-05

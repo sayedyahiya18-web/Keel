@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KEEL • Behaviour Analysis</title>
+  <meta name="description" content="Next-generation Behaviour Analysis and Telemetry module for the KEEL Product Experience Platform.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/charts.css">
+  <link rel="stylesheet" href="./css/layout.css">
+</head>
+<body>
+  <!-- Atmospheric Mountain Backdrop Layer from reference image -->
+  <div class="mountain-backdrop"></div>
+
+  <div class="app-layout">
+    <!-- Unified Top Navigation Header: < KEEL | 9 Tabs | Search, Bell, Profile Avatar -->
+    <header class="top-nav-bar" id="top-nav-bar"></header>
+
+    <!-- Dynamic Main Content Root for All 9 Screen Views -->
+    <main class="main-content" id="view-content-root"></main>
+  </div>
+
+  <!-- Dynamic Modal Backdrop -->
+  <div id="app-modal-backdrop" class="modal-backdrop"></div>
+
+  <!-- Real-time Toast Notifications -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Main ES Module Script -->
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

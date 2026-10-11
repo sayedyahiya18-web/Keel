@@ -1,0 +1,13 @@
+id,name,group,startDate,endDate,status,progress,lead,teamSize,milestone,evidenceNotes
+INIT-101,AI Assistant Integration,Core Platform,2026-10-05,2026-11-20,On Track,85,Dr. Aris Thorne,3,Alpha Preview,"Line 2: LLM inference latency reduced by 40% using streaming WebSockets."
+INIT-102,Cloud Database Scaling,Core Platform,2026-10-15,2026-12-15,Delayed,30,Kavita Patel,2,v3.0 DB Release,"Line 3: AWS Aurora PostgreSQL read-replica cross-region sync latency exceeding SLA."
+INIT-103,Zero-Trust Security Mesh,Core Platform,2026-11-01,2027-01-10,On Track,70,Jonathan Vance,4,Security Seal,"Line 4: mTLS certificates automated through HashiCorp Vault across all microservices."
+INIT-104,Global CDN Edge Caching,Core Platform,2026-12-01,2027-02-15,At Risk,45,Zoe Martinez,2,null,"Line 5: Cloudflare Workers edge compute script quota limits reached under load."
+INIT-105,Interactive Data Playground,User Growth,2026-10-10,2026-11-30,On Track,90,Lucas Bennett,2,Showcase 1.0,"Line 6: High user engagement recorded in sandbox playground testing."
+INIT-106,Self-Serve Team Billing,User Growth,2026-11-15,2027-01-05,On Track,75,Emily Watson,1,null,"Line 7: Stripe customer portal embedded and tested for self-serve upgrades."
+INIT-107,Interactive Product Tour,User Growth,2026-12-05,2027-01-28,Delayed,25,Samir Sen,2,null,"Line 8: Designer asset handoff delayed due to new branding guidelines."
+INIT-108,Viral Referral Link Engine,User Growth,2027-01-10,2027-02-25,On Track,60,Rachel Green,2,Growth Blitz,"Line 9: Referral link generator with social preview cards ready for QA."
+INIT-109,Salesforce CRM Bi-directional Sync,Enterprise & Integrations,2026-10-01,2026-11-18,On Track,95,Vikram Malhotra,3,Enterprise Sync,"Line 10: AppExchange package passing security review stage 2."
+INIT-110,HubSpot Deal Automation,Enterprise & Integrations,2026-11-05,2026-12-20,At Risk,50,Claire Dupont,2,null,"Line 11: HubSpot OAuth scope permissions changed requiring token re-auth."
+INIT-111,Custom Webhook Dispatcher,Enterprise & Integrations,2026-12-01,2027-01-25,On Track,65,Leo Rossi,2,v2.4 Webhooks,"Line 12: Event queue handles 50000 events/second in stress test environment."
+INIT-112,Enterprise Audit Compliance Export,Enterprise & Integrations,2027-01-05,2027-03-10,On Track,40,Nadia Petrova,2,Audit Ready,"Line 13: Encrypted CSV/JSON stream export pipeline verified with security auditor."

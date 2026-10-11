@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "title": "FinTech Banking Platform Q4-Q1 Strategic Roadmap",
+    "version": "3.1.0",
+    "lastUpdated": "2026-10-10",
+    "author": "Head of Financial Products",
+    "organization": "AeroPay Global Banking"
+  },
+  "metrics": {
+    "totalInitiatives": 18,
+    "onTrackCount": 13,
+    "atRiskCount": 3,
+    "delayedCount": 2,
+    "targetLaunches": 5,
+    "quarterlyLaunches": 3
+  },
+  "groups": [
+    { "id": "grp-core", "name": "Banking Core & Ledger", "count": 6 },
+    { "id": "grp-growth", "name": "Consumer Mobile & Cards", "count": 6 },
+    { "id": "grp-enterprise", "name": "Regulatory & Institutional API", "count": 6 }
+  ],
+  "initiatives": [
+    {
+      "id": "FIN-01",
+      "name": "ISO 20022 Swift Message Switch",
+      "group": "Banking Core & Ledger",
+      "startDate": "2026-10-01",
+      "endDate": "2026-11-20",
+      "status": "On Track",
+      "progress": 88,
+      "color": "bar-blue",
+      "leftPercent": 1,
+      "widthPercent": 24,
+      "lead": "Jonathan Ross",
+      "teamSize": 3,
+      "milestone": "Core ISO Cert",
+      "milestoneDate": "2026-11-20",
+      "evidenceNotes": "Line 12: High-throughput payment message validation parser completed ISO-20022 conformance tests."
+    },
+    {
+      "id": "FIN-02",
+      "name": "Double-Entry Ledger Migration",
+      "group": "Banking Core & Ledger",
+      "startDate": "2026-10-20",
+      "endDate": "2026-12-30",
+      "status": "At Risk",
+      "progress": 52,
+      "color": "bar-amber",
+      "leftPercent": 10,
+      "widthPercent": 32,
+      "lead": "Svetlana Borodin",
+      "teamSize": 4,
+      "milestone": "Ledger v2 Beta",
+      "milestoneDate": "2027-01-08",
+      "evidenceNotes": "Line 28: Zero-variance balance reconciliation testing taking longer due to multi-currency currency rounding edge-cases."
+    },
+    {
+      "id": "FIN-03",
+      "name": "Real-Time Fraud Detection Engine",
+      "group": "Banking Core & Ledger",
+      "startDate": "2026-11-15",
+      "endDate": "2027-01-25",
+      "status": "On Track",
+      "progress": 72,
+      "color": "bar-green",
+      "leftPercent": 22,
+      "widthPercent": 36,
+      "lead": "Tariq Mansoor",
+      "teamSize": 3,
+      "milestone": null,
+      "evidenceNotes": "Line 44: Machine learning model achieving 99.4% precision with under 15ms inference time per transaction."
+    },
+    {
+      "id": "FIN-04",
+      "name": "Multi-Currency Virtual IBANs",
+      "group": "Consumer Mobile & Cards",
+      "startDate": "2026-10-10",
+      "endDate": "2026-12-05",
+      "status": "On Track",
+      "progress": 91,
+      "color": "bar-purple",
+      "leftPercent": 4,
+      "widthPercent": 26,
+      "lead": "Chloe Chen",
+      "teamSize": 2,
+      "milestone": "Virtual IBAN Launch",
+      "milestoneDate": "2026-12-05",
+      "evidenceNotes": "Line 59: Direct SEPA and Faster Payments clearing integration approved by central clearing agency."
+    },
+    {
+      "id": "FIN-05",
+      "name": "Biometric Apple Pay / Google Wallet",
+      "group": "Consumer Mobile & Cards",
+      "startDate": "2026-11-20",
+      "endDate": "2027-02-10",
+      "status": "Delayed",
+      "progress": 35,
+      "color": "bar-purple-soft",
+      "leftPercent": 24,
+      "widthPercent": 40,
+      "lead": "Felix Novak",
+      "teamSize": 3,
+      "milestone": null,
+      "evidenceNotes": "Line 75: Mastercard tokenization approval audit response delayed by 3 weeks."
+    },
+    {
+      "id": "FIN-06",
+      "name": "Open Banking PSD3 Compliance Gateway",
+      "group": "Regulatory & Institutional API",
+      "startDate": "2026-12-01",
+      "endDate": "2027-03-01",
+      "status": "On Track",
+      "progress": 48,
+      "color": "bar-blue",
+      "leftPercent": 31,
+      "widthPercent": 42,
+      "lead": "Valerie Dupont",
+      "teamSize": 3,
+      "milestone": "PSD3 Ready",
+      "milestoneDate": "2027-03-01",
+      "evidenceNotes": "Line 92: Regulated sandbox for third-party AISP/PISP aggregators launched with automated PKI cert auth."
+    }
+  ],
+  "milestones": [
+    { "name": "Core ISO Cert", "date": "Nov 20, 2026", "status": "On Track", "statusClass": "on-track", "evidence": "Linked to FIN-01 Swift message standard test completion." },
+    { "name": "Virtual IBAN Launch", "date": "Dec 05, 2026", "status": "On Track", "statusClass": "on-track", "evidence": "Linked to FIN-04 multi-currency SEPA rollout." },
+    { "name": "Ledger v2 Beta", "date": "Jan 08, 2027", "status": "At Risk", "statusClass": "at-risk", "evidence": "Linked to FIN-02 ledger migration multi-currency test delays." },
+    { "name": "PSD3 Ready", "date": "Mar 01, 2027", "status": "Planned", "statusClass": "planned", "evidence": "Linked to FIN-06 Open Banking compliance delivery deadline." }
+  ],
+  "resourceAllocation": {
+    "months": ["Oct", "Nov", "Dec", "Jan", "Feb", "Mar"],
+    "backend": [45, 42, 38, 35, 34, 32],
+    "frontend": [20, 24, 28, 30, 32, 34],
+    "mobile": [25, 24, 22, 23, 22, 22],
+    "qa": [10, 10, 12, 12, 12, 12],
+    "evidence": "Calculated from banking engineering allocations: Heavy backend ledger focus (avg 38%), Frontend apps (avg 28%), Mobile (avg 23%), QA (avg 11%)."
+  },
+  "progress": {
+    "overallPercent": 72,
+    "delta": "+16%",
+    "planned": 68,
+    "actual": 72,
+    "target": 80,
+    "evidence": "Calculated across 18 banking initiatives: Avg completion 72.2%. Faster progress on compliance milestones."
+  },
+  "copilot": {
+    "summary": "FinTech Banking Strategic Roadmap: Core ledger and payments are prioritized for regulatory compliance.",
+    "highlights": [
+      { "num": 1, "text": "ISO 20022 message engine ready ahead of banking clearing cutoff.", "evidence": "FIN-01 meets Swift mandatory compliance date." },
+      { "num": 2, "text": "Focus senior backend engineers on Ledger v2 multi-currency rounding.", "evidence": "FIN-02 is the single critical path blocker for institutional API." },
+      { "num": 3, "text": "Virtual IBAN launch unblocks direct consumer cross-border payments.", "evidence": "FIN-04 passed regulatory clearing review in sandbox." }
+    ]
+  }
+}

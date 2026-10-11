@@ -1,0 +1,33 @@
+{
+  "design_system": "Keel Core UI System v3.2",
+  "exported_at": "2026-10-06T14:30:00Z",
+  "frames": [
+    {
+      "frame_id": "FRAME-ONB-01",
+      "name": "Screen 01 — Credentials & OAuth Selection",
+      "artboard_width": 390,
+      "artboard_height": 844,
+      "components": ["OAuthButtonGroup", "PasswordlessEmailInput", "LegalTermsLink"]
+    },
+    {
+      "frame_id": "FRAME-ONB-02",
+      "name": "Screen 02 — Role & Workspace Setup",
+      "artboard_width": 390,
+      "artboard_height": 844,
+      "components": ["PersonaSelectorGrid", "WorkspaceTitleInput", "AvatarPicker"]
+    },
+    {
+      "frame_id": "FRAME-ONB-03",
+      "name": "Screen 03 — Phone OTP Verification (Mobile Safari)",
+      "artboard_width": 390,
+      "artboard_height": 844,
+      "components": ["OTP6DigitInput", "ResendTimerCountdown", "TrustSecurityBadge", "SkipTrialEscapeHatch"],
+      "specs": {
+        "input_border_active": "#2563EB",
+        "trust_badge_color": "#10B981",
+        "error_state_color": "#EF4444",
+        "typography": "Inter SemiBold 14px"
+      }
+    }
+  ]
+}

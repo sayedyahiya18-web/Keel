@@ -1,0 +1,6 @@
+pipeline_id,build_date,branch,commit_id,stage,result,duration_seconds,test_passed,test_failed,deployed_environment
+CI-001,2026-10-05 09:00,main,a13bc42,Unit Tests,Passed,86,142,0,Staging
+CI-002,2026-10-05 11:30,feature/fee-receipts,b82d109,Integration Tests,Failed,124,87,3,Not Deployed
+CI-003,2026-10-06 10:15,main,c4e7f61,Build,Passed,63,142,0,Staging
+CI-004,2026-10-07 16:40,release/1.2.3,d91aa03,Smoke Tests,Passed,49,32,0,Production
+CI-005,2026-10-08 13:20,feature/login-fix,e70cf18,Security Scan,Passed,71,28,0,Staging

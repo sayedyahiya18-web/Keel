@@ -1,0 +1,6 @@
+research_id,date,participant_role,research_method,finding,pain_point_severity,recommendation
+UX-001,2026-09-10,Parent,Interview,Parents check multiple channels to confirm fee due dates.,High,Provide one fee summary and reminders in the parent portal.
+UX-002,2026-09-11,Teacher,Usability Test,Teachers need to mark attendance quickly on a phone.,High,Optimize register for mobile and support bulk actions.
+UX-003,2026-09-12,Admissions Officer,Interview,Applicants often submit incomplete documents.,Medium,Add a document checklist and missing-item status.
+UX-004,2026-09-13,Student,Usability Test,Students want timetable changes to be easy to spot.,Medium,Highlight changes and send in-app notifications.
+UX-005,2026-09-14,School Administrator,Interview,Reports take time to compile at term end.,High,Provide exportable attendance and enrollment reports.

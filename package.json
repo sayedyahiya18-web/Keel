@@ -1,0 +1,19 @@
+{
+  "name": "pm-office-integrations",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 3000 --strictPort --host",
+    "build": "vite build",
+    "preview": "vite preview --port 3000 --strictPort"
+  },
+  "dependencies": {
+    "three": "^0.162.0",
+    "gsap": "^3.12.5",
+    "canvas-confetti": "^1.9.2"
+  },
+  "devDependencies": {
+    "vite": "^5.1.6"
+  }
+}

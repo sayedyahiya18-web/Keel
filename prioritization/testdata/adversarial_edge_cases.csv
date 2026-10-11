@@ -1,0 +1,13 @@
+﻿issue_id,title,description,category,impact,urgency,reach,confidence,effort,status,due_date
+EDGE-001,Missing all score fields,Routine issue with no numeric prioritization fields.,Chore,,,,,,Backlog,2026-12-01
+EDGE-002,Out-of-range values should be handled safely,Synthetic invalid values; verify clamping or validation behavior.,Test,150,-10,999,101,-5,Open,2026-11-01
+EDGE-003,Non-numeric impact,Impact value is intentionally malformed.,Test,very high,70,50,80,3,Open,2026-11-01
+EDGE-004,Unknown urgency string,Urgency value does not match a known priority label.,Test,50,whenever possible,30,60,5,Open,2026-11-01
+EDGE-005,Overdue low-score noncritical item,Tests whether overdue override changes rank.,Documentation,20,15,10,90,5,Open,2026-10-01
+EDGE-006,Critical keyword false-positive candidate,"The word security appears in a discussion about security training, not a vulnerability.",Training,30,20,20,80,5,Backlog,2026-12-01
+EDGE-007,Equal score candidate A,Use with EDGE-008 to inspect deterministic tie-breaking.,Chore,50,50,50,50,50,Backlog,2026-12-01
+EDGE-008,Equal score candidate B,Use with EDGE-007 to inspect deterministic tie-breaking.,Chore,50,50,50,50,50,Backlog,2026-12-01
+EDGE-009,Potential duplicate: reset password token invalidation,Another wording for token invalidation after password reset.,Security,75,70,60,85,20,Open,2026-10-28
+EDGE-010,Potential duplicate: invalidate password reset tokens,Tokens from password reset should no longer be accepted.,Security,75,70,60,85,20,Open,2026-10-28
+EDGE-011,Near miss: add dark mode to dashboard,Feature request for dark appearance.,Feature,35,25,25,75,30,Backlog,2026-12-15
+EDGE-012,Near miss: add light mode to dashboard,Distinct feature request for light appearance.,Feature,35,25,25,75,30,Backlog,2026-12-15

@@ -1,0 +1,55 @@
+{
+  "test_suite_name": "Keel Quality Control Automated Regression Suite",
+  "version": "2.4.0-rc3",
+  "timestamp": "2026-10-10T17:45:00Z",
+  "environment": "Staging Pre-Release",
+  "summary": {
+    "total_tests": 520,
+    "passed": 512,
+    "failed": 8,
+    "skipped": 0,
+    "pass_rate_percentage": 98.46,
+    "total_duration_seconds": 320,
+    "code_coverage_percentage": 82.1
+  },
+  "breakdown_by_category": {
+    "unit_tests": {
+      "total": 240,
+      "passed": 240,
+      "failed": 0,
+      "coverage": 86.4
+    },
+    "integration_tests": {
+      "total": 160,
+      "passed": 156,
+      "failed": 4,
+      "coverage": 79.2
+    },
+    "e2e_browser_tests": {
+      "total": 80,
+      "passed": 76,
+      "failed": 4,
+      "coverage": 68.5
+    },
+    "api_contract_tests": {
+      "total": 40,
+      "passed": 40,
+      "failed": 0,
+      "coverage": 81.0
+    }
+  },
+  "failed_assertions": [
+    {
+      "test_id": "TEST-INT-04",
+      "title": "Payment webhook retry idempotency check",
+      "severity": "Critical",
+      "error": "AssertionError: Expected 1 invoice record, found 2"
+    },
+    {
+      "test_id": "TEST-INT-09",
+      "title": "Attendance bulk save under 500ms latency",
+      "severity": "High",
+      "error": "TimeoutError: Operation timed out after 5000ms"
+    }
+  ]
+}

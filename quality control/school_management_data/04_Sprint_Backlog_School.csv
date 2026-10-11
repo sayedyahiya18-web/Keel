@@ -1,0 +1,6 @@
+backlog_id,sprint,work_item,module,assignee_role,estimate_points,priority,status,dependency
+BL-001,Sprint 1,Create student profile form,Admissions,Frontend Developer,5,High,In Progress,Student API
+BL-002,Sprint 1,Implement role-based login,Identity,Backend Developer,8,High,To Do,User model
+BL-003,Sprint 1,Build attendance register,Attendance,Full-stack Developer,8,High,To Do,Class roster
+BL-004,Sprint 2,Generate fee invoices,Fees,Backend Developer,5,High,To Do,Student enrollment
+BL-005,Sprint 2,Guardian absence notification,Communication,Backend Developer,3,Medium,Backlog,Attendance events

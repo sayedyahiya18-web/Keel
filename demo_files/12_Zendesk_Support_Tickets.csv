@@ -1,0 +1,6 @@
+Ticket ID,Created At,Customer Email,Plan Tier,Device / OS,Error Code,Customer Subject,Assigned Agent,Status
+ZD-8821,2026-10-07 08:14,cto@finscale.io,Enterprise,iPhone 15 Pro / iOS 17.4,ERR-408,"Cannot activate workspace. SMS code spins forever on mobile Safari.",Alex Rivera,Open
+ZD-8822,2026-10-07 08:32,sarah@healthtech.co,Pro Tier,iPad Pro / Safari,ERR-408,"Verification code never arrived and locked out my account.",Elena Rostova,Pending Fix
+ZD-8829,2026-10-07 09:11,dan@retailops.com,Starter,iPhone 14 / Safari,AUTOFOCUS_FAIL,"Autofill code pastes 5 digits instead of 6.",Alex Rivera,In Progress
+ZD-8834,2026-10-07 10:04,marcus@cloudsecure.net,Enterprise,iPhone 13 / iOS 17.2,ERR-408,"Stuck on step 3 for 15 minutes, please bypass phone check.",Priya Sharma,Escalated
+ZD-8840,2026-10-07 11:22,elena@datasense.ai,Pro Tier,Pixel 8 / Chrome,TIMEOUT_SMS,"SMS took 2 minutes to arrive, token expired.",Alex Rivera,Resolved

@@ -1,0 +1,8 @@
+funnel_id,step_number,step_name,unique_users,completion_rate_percent,drop_off_percent,segment
+FN-001,1,Open Login Page,1000,100.0,0.0,All roles
+FN-001,2,Enter Credentials,920,92.0,8.0,All roles
+FN-001,3,Submit Login,850,85.0,7.6,All roles
+FN-001,4,Reach Dashboard,790,79.0,7.1,All roles
+FN-002,1,Open Fee Invoice,600,100.0,0.0,Parents
+FN-002,2,Select Payment Method,470,78.3,21.7,Parents
+FN-002,3,Complete Payment,390,65.0,17.0,Parents

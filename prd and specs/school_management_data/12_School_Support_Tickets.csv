@@ -1,0 +1,6 @@
+ticket_id,created_at,requester_role,category,subject,description,priority,status,resolution
+TKT-001,2026-10-01 09:10,Parent,Payment,Fee payment deducted but invoice is pending,"Bank shows debit, but the portal has not updated the invoice.",Urgent,Open,Reconcile transaction and update invoice after verification.
+TKT-002,2026-10-01 10:35,Teacher,Login,Cannot receive OTP,No verification code arrives on registered phone.,High,In Progress,Check OTP provider delivery and registered contact details.
+TKT-003,2026-10-02 12:20,Parent,Fees,Need fee receipt,Payment completed but receipt download is unavailable.,Medium,Open,Verify payment and regenerate receipt.
+TKT-004,2026-10-03 08:45,Student,Timetable,Class schedule appears outdated,A recent timetable change is not visible in the student portal.,Medium,Resolved,Refresh timetable cache and resend notification.
+TKT-005,2026-10-04 14:05,School Admin,Reports,Need student attendance export,Administrator cannot export attendance for a selected month.,Low,Open,Review report filters and CSV export permissions.

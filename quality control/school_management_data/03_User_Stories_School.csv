@@ -1,0 +1,6 @@
+story_id,epic,user_role,user_story,acceptance_criteria,priority,status
+US-001,Admissions,Admissions Officer,"As an admissions officer, I want to register applicants so that applications are tracked in one place.",A unique application ID is generated and mandatory fields are validated.,High,Ready
+US-002,Attendance,Teacher,"As a teacher, I want to mark attendance by class so that daily records stay current.","Teacher can mark Present, Absent, Late, or Excused and save the class register.",High,In Progress
+US-003,Fees,Parent,"As a parent, I want to view fee dues so that I know what amount is outstanding.","Invoice amount, due date, status, and receipt are visible after login.",High,Ready
+US-004,Timetable,Student,"As a student, I want to view my weekly timetable so that I can prepare for classes.","Timetable shows subject, teacher, room, and time for each weekday.",Medium,Backlog
+US-005,Communication,Principal,"As a principal, I want to send school-wide announcements so that families receive important updates.",Announcement can target all classes or selected classes and records delivery status.,Medium,Backlog

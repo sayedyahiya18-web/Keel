@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="KEEL — Unified Product Intelligence Platform. Connect Jira, Figma, Linear, CI/CD, Amplitude, Mixpanel, PostHog, Google Analytics. Upload PRDs, specs, backlogs, and research. Assign to your product squad." />
+  <title>KEEL | Product Intelligence & Operations Platform</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <!-- 3D Three.js Scene -->
+  <div id="canvas-container"></div>
+
+  <!-- Cinematic Storyline HUD -->
+  <!-- Floating HUD Controls -->
+  <div class="hud-controls" id="hud-controls">
+    <button class="hud-action-btn primary" id="btn-skip-intro">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+      Skip to Desktop
+    </button>
+    <button class="hud-action-btn" id="btn-return-screen">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      Return to Screen
+    </button>
+  </div>
+
+  <!-- Storyline Subtitles -->
+  <div class="hud-subtitles" id="hud-subtitles">
+    <div class="subtitle-card">
+      <span class="subtitle-step">01 / 04</span>
+      <span>Product Manager entering the studio...</span>
+    </div>
+  </div>
+
+  <!-- UI Overlay Container (All phases render here) -->
+  <main id="ui-overlay-container" class="ui-overlay" aria-label="KEEL Product Intelligence Platform"></main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

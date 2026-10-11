@@ -1,0 +1,9 @@
+bug_id,title,module,severity,environment,status,assigned_team,age,description
+BUG-301,Payment gateway webhook signature mismatch,Payment,Critical,Production,In Progress,Payments Squad,1d,Webhook signature fails verification on retry causing duplicate invoices in fee portal
+BUG-302,Parent login token invalidated on background refresh,Authentication,Critical,Production,Open,Identity Core,4h,Guardian JWT refresh token throws 401 when app switches from mobile sleep
+BUG-303,Gradebook PDF export missing semester totals,Reports,High,Staging,In Review,Academics Team,2d,Term 2 summary table cells render blank when student count exceeds 150
+BUG-304,Attendance roster auto-save lock contention,Attendance,High,Production,Open,Web Platform,18h,Concurrent teacher saves on same section produce database row lock error 409
+BUG-305,Student avatar thumbnail 404 on high-DPI screens,Student Mgmt,Medium,Staging,In Progress,Frontend UI,3d,Retina assets not found on S3 bucket causing fallback broken image
+BUG-306,Timetable room schedule collision alert muted,Timetable,Medium,Staging,Open,Scheduling Team,2d,Double room booking visual warning does not persist after tab switch
+BUG-307,Notification sound toggle state resets on logout,Notifications,Low,Production,Open,Mobile Team,5d,User preference boolean in local storage overwritten during logout cleanup
+BUG-308,Dark mode footer text contrast ratio 3.2:1,UI Design,Low,Staging,Closed,Design Systems,6d,WCAG AA contrast requirement fails on secondary muted link text in footer

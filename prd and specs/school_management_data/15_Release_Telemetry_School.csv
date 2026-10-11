@@ -1,0 +1,6 @@
+release_id,release_date,version,module,metric,baseline_value,current_value,unit,status
+REL-001,2026-09-20,1.2.0,Login,Successful login rate,94.0,89.5,percent,Regression
+REL-002,2026-09-20,1.2.0,Fees,Payment confirmation latency,8.0,21.0,seconds,Investigate
+REL-003,2026-09-27,1.2.1,Attendance,Attendance save success rate,96.0,98.4,percent,Improved
+REL-004,2026-10-01,1.2.2,Admissions,Application submission success rate,91.0,93.2,percent,Improved
+REL-005,2026-10-05,1.2.3,Parent Portal,Dashboard load time,2.4,2.1,seconds,Improved

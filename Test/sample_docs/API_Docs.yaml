@@ -1,0 +1,85 @@
+openapi: 3.0.3
+info:
+  title: KEEL Payment Processing & Webhook API
+  version: 3.1.0
+  description: High-throughput payment processing endpoints
+paths:
+  /v1/payments/charge:
+    post:
+      summary: Execute card or alternate payment charge
+      operationId: chargePayment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - amount
+                - currency
+                - payment_method
+              properties:
+                amount:
+                  type: integer
+                  description: Amount in minor currency units (cents/paise)
+                currency:
+                  type: string
+                  enum: [USD, EUR, GBP, INR]
+                payment_method:
+                  type: object
+                  properties:
+                    type:
+                      type: string
+                      enum: [card, upi, netbanking]
+                    card_number:
+                      type: string
+                    exp_month:
+                      type: integer
+                    exp_year:
+                      type: integer
+                    cvv:
+                      type: string
+      responses:
+        '200':
+          description: Charge authorized successfully
+        '400':
+          description: Validation error or invalid card
+        '402':
+          description: Card declined
+        '504':
+          description: Gateway timeout
+  /v1/payments/refund:
+    post:
+      summary: Initiate refund for charge
+      operationId: processRefund
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [charge_id, amount]
+              properties:
+                charge_id:
+                  type: string
+                amount:
+                  type: integer
+                reason:
+                  type: string
+      responses:
+        '200':
+          description: Refund initiated
+  /v1/webhooks/listener:
+    post:
+      summary: Inbound webhook notification receiver
+      parameters:
+        - name: X-Keel-Signature
+          in: header
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Webhook acknowledged
+        '401':
+          description: Invalid signature

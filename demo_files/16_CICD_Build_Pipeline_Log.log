@@ -1,0 +1,8 @@
+2026-10-09T04:12:01Z [INFO] Pipeline: main-deploy-canary #1042
+2026-10-09T04:12:02Z [INFO] Git commit: 7a9e142 (Author: Alex Rivera, Branch: hotfix/onb-104-safari)
+2026-10-09T04:12:15Z [INFO] Step 1/5: Lint & Typecheck (TypeScript 5.4) ... SUCCESS (0 errors)
+2026-10-09T04:12:44Z [INFO] Step 2/5: Unit & Contract Tests (Jest + Vitest) ... 142/142 passed
+2026-10-09T04:13:12Z [INFO] Step 3/5: Container image built: registry.keel.internal/auth-service:v2.3.1-hotfix
+2026-10-09T04:13:30Z [INFO] Step 4/5: Canary deploy to staging cluster (k8s-pod-auth-04) ... READY
+2026-10-09T04:14:02Z [WARN] Step 5/5: Telemetry verification: 2 automated E2E tests pending mobile QA signoff.
+2026-10-09T04:14:05Z [INFO] Release gate state: CANARY_DEPLOYED (Holding promotion to production pending PM Copilot signoff)

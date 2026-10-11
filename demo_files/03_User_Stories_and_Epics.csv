@@ -1,0 +1,6 @@
+Epic ID,Story ID,User Persona,User Story Description,Acceptance Criteria,Story Points,Priority
+EPIC-48,ST-101,New Product Lead,"As a new PM user, I want 1-tap Google/Apple OAuth sign-in, so that I don't need to manually type password or wait for email links.",Bypass manual password entry; direct redirect to role selection in < 1500ms,5,P1
+EPIC-48,ST-102,Enterprise Admin,"As an admin, I want to invite squad members during onboarding, so that the entire team enters together.",Support CSV bulk email paste; send async invitations with tracking tokens,8,P2
+EPIC-48,ST-103,Mobile Safari User,"As an iOS user, I want the OTP code to autofill seamlessly without input freezing, so I can complete verification in under 5 seconds.",Safari autofill pastes all 6 digits; submit button triggers instantly; no error 408,3,P0
+EPIC-52,ST-204,Engineering Lead,"As a tech lead, I want fallback verification options if SMS fails, so that our engineers are not blocked from staging workspaces.",Offer email token link after 30s timeout; fallback to WhatsApp OTP,5,P1
+EPIC-52,ST-205,Data Analyst,"As an analyst, I want to bypass phone verification for 72 hours, so that I can evaluate data schema before committing my phone number.",Show 'Skip for now' button; log reminder banner on dashboard header,3,P1

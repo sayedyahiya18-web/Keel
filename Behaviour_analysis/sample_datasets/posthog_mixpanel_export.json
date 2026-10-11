@@ -1,0 +1,62 @@
+[
+  {
+    "timestamp": "2026-09-30T10:00:00Z",
+    "distinct_id": "user_4011",
+    "event": "page_view",
+    "device": "Desktop",
+    "properties": {
+      "path": "/dashboard",
+      "referrer": "google.com",
+      "theme": "dark"
+    }
+  },
+  {
+    "timestamp": "2026-09-30T10:02:15Z",
+    "distinct_id": "user_4011",
+    "event": "project_create",
+    "device": "Desktop",
+    "properties": {
+      "template": "blank",
+      "collaborators_count": 3
+    }
+  },
+  {
+    "timestamp": "2026-09-30T10:04:40Z",
+    "distinct_id": "user_4011",
+    "event": "file_upload",
+    "device": "Desktop",
+    "properties": {
+      "file_type": "json",
+      "size_kb": 1420
+    }
+  },
+  {
+    "timestamp": "2026-09-30T10:15:00Z",
+    "distinct_id": "user_5022",
+    "event": "page_view",
+    "device": "Mobile",
+    "properties": {
+      "path": "/features",
+      "os": "iOS"
+    }
+  },
+  {
+    "timestamp": "2026-09-30T10:16:30Z",
+    "distinct_id": "user_5022",
+    "event": "sign_up",
+    "device": "Mobile",
+    "properties": {
+      "method": "apple_id",
+      "plan": "pro"
+    }
+  },
+  {
+    "timestamp": "2026-09-30T10:20:10Z",
+    "distinct_id": "user_5022",
+    "event": "export",
+    "device": "Mobile",
+    "properties": {
+      "format": "csv"
+    }
+  }
+]

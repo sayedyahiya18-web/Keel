@@ -1,0 +1,6 @@
+heatmap_id,page,element,interaction_count,page_views,click_rate_percent,scroll_depth_percent,observation
+HM-001,/parent/dashboard,Fees Due card,320,800,40.0,65,High interaction; consider placing payment action closer to the summary.
+HM-002,/teacher/attendance,Save Attendance button,410,450,91.1,82,Primary action is easy to find.
+HM-003,/login,Forgot Password link,95,600,15.8,48,Users may overlook recovery link; improve visibility.
+HM-004,/student/timetable,Week selector,180,500,36.0,72,Week navigation is used regularly.
+HM-005,/admin/reports,Export CSV button,75,260,28.8,90,Some administrators may not scroll far enough to find export.

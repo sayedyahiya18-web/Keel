@@ -1,0 +1,85 @@
+openapi: 3.1.0
+info:
+  title: Product Intelligence Gateway & Auth Service API
+  version: 2.4.0
+  description: Core OpenAPI specification for verification events, token validation, and federated search endpoints.
+
+servers:
+  - url: https://api.keel-pm.internal/v2
+    description: Production Cluster Gateway
+
+paths:
+  /auth/verify-phone:
+    post:
+      summary: Verify 6-digit SMS OTP code for onboarding flow
+      operationId: verifyPhoneCode
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - phone_number
+                - otp_code
+              properties:
+                phone_number:
+                  type: string
+                  example: "+14155552671"
+                otp_code:
+                  type: string
+                  minLength: 6
+                  maxLength: 6
+                  example: "482910"
+                device_fingerprint:
+                  type: string
+                  example: "ios17-safari-touch-token-v2"
+      responses:
+        '200':
+          description: Verification successful. Session token emitted.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  session_token:
+                    type: string
+                  status:
+                    type: string
+                    example: "VERIFIED"
+                  account_tier:
+                    type: string
+                    example: "ENTERPRISE"
+        '408':
+          description: Carrier acknowledgement timeout (Trigger client fallback).
+        '429':
+          description: Rate limit exceeded (Max 3 attempts per hour).
+
+  /events/funnel-telemetry:
+    post:
+      summary: Ingest client-side funnel transition and latency telemetry
+      operationId: recordFunnelEvent
+      tags:
+        - Telemetry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                event_name:
+                  type: string
+                  example: "step_3_verification_drop"
+                latency_ms:
+                  type: integer
+                  example: 8420
+                user_agent:
+                  type: string
+                session_id:
+                  type: string
+      responses:
+        '202':
+          description: Telemetry event queued into Kafka broker.

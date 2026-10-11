@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KEEL - Test Generation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="app-body">
+
+  <!-- Mountain Backdrop with Twilight Gradient Overlay -->
+  <div class="mountain-backdrop"></div>
+
+  <!-- App Wrapper -->
+  <div class="app-layout-container">
+
+    <!-- 1. TOP NAVIGATION BAR -->
+    <header class="top-nav-bar">
+      <!-- Left: KEEL Brand -->
+      <div class="top-brand" id="brandResetBtn" title="Reset to Initial View">
+        <svg class="keel-brand-icon" width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M4 4L12 12L4 20" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 4L20 12L12 20" stroke="#818cf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="keel-brand-title">KEEL</span>
+      </div>
+
+      <!-- Center: Global Search Pill -->
+      <div class="search-box-pill">
+        <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="globalSearchInput" class="search-input-field" placeholder="Search features, tests, endpoints, or ask anything..." />
+        <span class="cmd-k-badge">⌘ K</span>
+      </div>
+
+      <!-- Right Actions: Date Range, Notifications, Profile -->
+      <div class="top-bar-right-actions">
+        <div class="date-range-pill" id="datePickerPill" title="Select Date Range">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span class="date-range-text">Sep 10, 2026 - Oct 10, 2026</span>
+          <svg class="chevron-down" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+
+        <button class="icon-round-btn" id="notificationsBtn" title="Integration Alerts">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="notification-indicator"></span>
+        </button>
+
+        <div class="user-avatar-badge" title="Sayed (QA Lead)">SY</div>
+      </div>
+    </header>
+
+    <!-- MAIN SCROLLABLE CONTENT -->
+    <main class="main-content-canvas">
+
+      <!-- 2. HERO HEADER (OVER MOUNTAIN BG) -->
+      <section class="hero-header-area">
+        <div class="hero-header-left">
+          <div class="hero-tag">TEST GENERATION</div>
+          <h1 class="hero-title">Turn requirements into high-quality tests.</h1>
+          <p class="hero-subtitle">Automatically generate, manage, and maintain test cases from your PRDs, user stories, code, and real user behaviour.</p>
+        </div>
+
+        <!-- Right: Connected Integrations Row -->
+        <div class="hero-header-right">
+          <div class="integration-pills-row">
+            <!-- Jira -->
+            <div class="integration-pill" data-integration="jira" title="Click to view Jira sync status">
+              <div class="integ-icon-box jira-icon-box">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M11.53 2c0 2.4-1.97 4.35-4.4 4.35H2.8C2.36 6.35 2 6.72 2 7.17v4.29c0 .45.36.82.8.82h4.33c4.8 0 8.7-3.9 8.7-8.7V2.8c0-.44-.37-.8-.8-.8h-3.5zm4.94 4.93c0 2.4-1.96 4.35-4.4 4.35h-4.32c-.45 0-.81.37-.81.82v4.3c0 .44.36.8.81.8h4.32c4.8 0 8.7-3.9 8.7-8.7V7.74c0-.45-.37-.81-.81-.81h-3.49zm4.93 4.93c0 2.4-1.96 4.35-4.4 4.35h-4.33c-.44 0-.8.37-.8.82v4.29c0 .45.36.82.8.82h4.33c4.8 0 8.7-3.9 8.7-8.7v-.77c0-.44-.36-.8-.8-.8h-3.5z"/>
+                </svg>
+              </div>
+              <div class="integ-texts">
+                <span class="integ-name">Jira</span>
+                <span class="integ-status">Connected</span>
+              </div>
+            </div>
+
+            <!-- Figma -->
+            <div class="integration-pill" data-integration="figma" title="Click to view Figma sync status">
+              <div class="integ-icon-box figma-icon-box">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill="#F24E1E" d="M8 2h8a4 4 0 0 1 0 8H8a4 4 0 0 1 0-8z"/>
+                  <path fill="#A259FF" d="M8 10h8a4 4 0 0 1 0 8H8a4 4 0 0 1 0-8z"/>
+                  <path fill="#0ACF83" d="M8 18h4a4 4 0 1 1-4 4v-4z"/>
+                  <path fill="#1ABCFE" d="M12 10a4 4 0 1 1 4 4 4 4 0 0 1-4-4z"/>
+                  <path fill="#FF7262" d="M8 2a4 4 0 0 1 4 4v4H8a4 4 0 0 1 0-8z"/>
+                </svg>
+              </div>
+              <div class="integ-texts">
+                <span class="integ-name">Figma</span>
+                <span class="integ-status">Connected</span>
+              </div>
+            </div>
+
+            <!-- GitHub -->
+            <div class="integration-pill" data-integration="github" title="Click to view GitHub sync status">
+              <div class="integ-icon-box github-icon-box">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                </svg>
+              </div>
+              <div class="integ-texts">
+                <span class="integ-name">GitHub</span>
+                <span class="integ-status">Connected</span>
+              </div>
+            </div>
+
+            <!-- CI/CD -->
+            <div class="integration-pill" data-integration="cicd" title="Click to view CI/CD pipeline status">
+              <div class="integ-icon-box cicd-icon-box">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+              </div>
+              <div class="integ-texts">
+                <span class="integ-name">CI/CD</span>
+                <span class="integ-status">Connected</span>
+              </div>
+            </div>
+
+            <!-- Postman -->
+            <div class="integration-pill" data-integration="postman" title="Click to view Postman sync status">
+              <div class="integ-icon-box postman-icon-box">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M13.5 2C8.8 2 5 5.8 5 10.5c0 2 .7 3.9 1.9 5.4L2 21l5.3-4.8c1.5 1.1 3.3 1.8 5.2 1.8 4.7 0 8.5-3.8 8.5-8.5S18.2 2 13.5 2zm3.3 11.2l-2.6-1.5V6.8h1.5v4.1l2 1.2-.9 1.1z"/>
+                </svg>
+              </div>
+              <div class="integ-texts">
+                <span class="integ-name">Postman</span>
+                <span class="integ-status">Connected</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. TOP 5 KPI METRICS CARDS -->
+      <section class="metrics-grid">
+        <!-- Metric 1: Total Test Cases -->
+        <div class="metric-card">
+          <div class="metric-info-col">
+            <div class="metric-header-row">
+              <div class="metric-icon-square icon-blue">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+              </div>
+              <span class="metric-title">Total Test Cases</span>
+            </div>
+            <div class="metric-stat-row">
+              <span class="metric-value" id="valTotalCases">1,482</span>
+              <span class="trend-badge trend-up">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <polyline points="18 15 12 9 6 15"></polyline>
+                </svg>
+                <span id="trendTotal">24%</span>
+              </span>
+            </div>
+          </div>
+          <div class="metric-sparkline-col">
+            <canvas id="sparkTotal" width="90" height="38"></canvas>
+          </div>
+        </div>
+
+        <!-- Metric 2: Passed -->
+        <div class="metric-card">
+          <div class="metric-info-col">
+            <div class="metric-header-row">
+              <div class="metric-icon-square icon-green">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <span class="metric-title">Passed</span>
+            </div>
+            <div class="metric-stat-row">
+              <span class="metric-value" id="valPassedCases">1,236</span>
+              <span class="metric-sub-pct" id="valPassedPct">83%</span>
+              <span class="trend-badge trend-up">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <polyline points="18 15 12 9 6 15"></polyline>
+                </svg>
+                <span id="trendPassed">12%</span>
+              </span>
+            </div>
+          </div>
+          <div class="metric-sparkline-col">
+            <canvas id="sparkPassed" width="90" height="38"></canvas>
+          </div>
+        </div>
+
+        <!-- Metric 3: Failed -->
+        <div class="metric-card">
+          <div class="metric-info-col">
+            <div class="metric-header-row">
+              <div class="metric-icon-square icon-red">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </div>
+              <span class="metric-title">Failed</span>
+            </div>
+            <div class="metric-stat-row">
+              <span class="metric-value" id="valFailedCases">142</span>
+              <span class="metric-sub-pct" id="valFailedPct">9.6%</span>
+              <span class="trend-badge trend-down">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+                <span id="trendFailed">12%</span>
+              </span>
+            </div>
+          </div>
+          <div class="metric-sparkline-col">
+            <canvas id="sparkFailed" width="90" height="38"></canvas>
+          </div>
+        </div>
+
+        <!-- Metric 4: Blocked -->
+        <div class="metric-card">
+          <div class="metric-info-col">
+            <div class="metric-header-row">
+              <div class="metric-icon-square icon-amber">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <span class="metric-title">Blocked</span>
+            </div>
+            <div class="metric-stat-row">
+              <span class="metric-value" id="valBlockedCases">38</span>
+              <span class="metric-sub-pct" id="valBlockedPct">2.6%</span>
+              <span class="trend-badge trend-amber">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+                <span id="trendBlocked">4%</span>
+              </span>
+            </div>
+          </div>
+          <div class="metric-sparkline-col">
+            <canvas id="sparkBlocked" width="90" height="38"></canvas>
+          </div>
+        </div>
+
+        <!-- Metric 5: Not Run -->
+        <div class="metric-card">
+          <div class="metric-info-col">
+            <div class="metric-header-row">
+              <div class="metric-icon-square icon-darkblue">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+              </div>
+              <span class="metric-title">Not Run</span>
+            </div>
+            <div class="metric-stat-row">
+              <span class="metric-value" id="valNotRunCases">66</span>
+              <span class="metric-sub-pct" id="valNotRunPct">4.4%</span>
+            </div>
+          </div>
+          <div class="metric-sparkline-col">
+            <canvas id="sparkNotRun" width="90" height="38"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. MIDDLE CONFIGURATION & GENERATION SECTION (3 CARDS) -->
+      <section class="generation-config-grid">
+
+        <!-- Card 1: Test Generation Sources -->
+        <div class="panel-card sources-panel">
+          <div class="panel-header" style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div>
+              <h2 class="panel-title">Test Generation Sources</h2>
+              <p class="panel-subtitle">Generate tests from multiple inputs</p>
+            </div>
+            <button class="btn-clear-sources" id="btnClearAllSources" title="Remove all files and zero out all data">Clear All</button>
+          </div>
+
+          <!-- Source Tabs -->
+          <div class="source-tabs-row" id="sourceTabsRow">
+            <button class="source-tab-btn active" data-tab="PRD / Specs">PRD / Specs</button>
+            <button class="source-tab-btn" data-tab="User Stories">User Stories</button>
+            <button class="source-tab-btn" data-tab="Code">Code</button>
+            <button class="source-tab-btn" data-tab="APIs">APIs</button>
+            <button class="source-tab-btn" data-tab="Figma">Figma</button>
+          </div>
+
+          <!-- Upload Dropzone Area -->
+          <div class="upload-dropzone-box" id="uploadDropzone">
+            <input type="file" id="fileInputReal" class="hidden-file-input" accept=".pdf,.docx,.doc,.csv,.xlsx,.yaml,.yml,.json,.fig,.txt,.md" />
+            <svg class="dropzone-doc-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="12" y1="18" x2="12" y2="12"></line>
+              <line x1="9" y1="15" x2="15" y2="15"></line>
+            </svg>
+            <span class="dropzone-text">Upload PRD, spec or select from existing documents</span>
+          </div>
+
+          <!-- Uploaded Documents 2x2 Grid -->
+          <div class="docs-list-grid" id="docsListGrid">
+            <!-- Rendered dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- Card 2: Test Types (8 Selectable Tiles) -->
+        <div class="panel-card test-types-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Test Types</h2>
+            <p class="panel-subtitle">Generate the right tests for your product</p>
+          </div>
+
+          <div class="test-types-grid" id="testTypesGrid">
+            <!-- 8 Test Types Rendered dynamically with precise icons and checkboxes -->
+          </div>
+        </div>
+
+        <!-- Card 3: Generation Settings -->
+        <div class="panel-card generation-settings-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Generation Settings</h2>
+          </div>
+
+          <!-- Setting 1: Model Selection -->
+          <div class="setting-row">
+            <label class="setting-label">Model</label>
+            <div class="custom-select-wrapper">
+              <select id="modelSelect" class="form-select-dark">
+                <option value="GPT-4o (High Quality)">GPT-4o (High Quality)</option>
+                <option value="Claude 3.5 Sonnet">Claude 3.5 Sonnet</option>
+                <option value="Llama 3.3 70B (Groq)">Llama 3.3 70B (Groq)</option>
+                <option value="Qwen 2.5 32B">Qwen 2.5 32B</option>
+                <option value="DeepSeek R1">DeepSeek R1</option>
+                <option value="Gemini 1.5 Pro">Gemini 1.5 Pro</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Setting 2: Toggles -->
+          <div class="toggle-setting-row">
+            <span class="toggle-label-text">Include edge cases</span>
+            <label class="switch-control">
+              <input type="checkbox" id="toggleEdgeCases" checked />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-setting-row">
+            <span class="toggle-label-text">Map to requirements</span>
+            <label class="switch-control">
+              <input type="checkbox" id="toggleMapReqs" checked />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-setting-row">
+            <span class="toggle-label-text">Include test data</span>
+            <label class="switch-control">
+              <input type="checkbox" id="toggleIncludeData" checked />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <!-- Setting 3: Automation Framework -->
+          <div class="setting-row" style="margin-top: 4px;">
+            <label class="setting-label">Generate automation code</label>
+            <div class="custom-select-wrapper">
+              <select id="frameworkSelect" class="form-select-dark">
+                <option value="Playwright (TypeScript)">Playwright (TypeScript)</option>
+                <option value="Cypress (JavaScript)">Cypress (JavaScript)</option>
+                <option value="Selenium (Python)">Selenium (Python)</option>
+                <option value="Jest / Vitest">Jest / Vitest</option>
+                <option value="Postman Collection">Postman Collection</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Setting 4: Output Format Checkboxes -->
+          <div class="output-formats-block">
+            <span class="output-format-title">Output format</span>
+            <div class="output-checkboxes-list">
+              <label class="custom-checkbox-row">
+                <input type="checkbox" id="outFmtCsv" checked />
+                <span class="checkbox-box"></span>
+                <span class="checkbox-label">Test cases (Excel/CSV)</span>
+              </label>
+
+              <label class="custom-checkbox-row">
+                <input type="checkbox" id="outFmtCode" checked />
+                <span class="checkbox-box"></span>
+                <span class="checkbox-label">Automation code</span>
+              </label>
+
+              <label class="custom-checkbox-row">
+                <input type="checkbox" id="outFmtTrace" checked />
+                <span class="checkbox-box"></span>
+                <span class="checkbox-label">Traceability matrix</span>
+              </label>
+
+              <label class="custom-checkbox-row">
+                <input type="checkbox" id="outFmtJira" checked />
+                <span class="checkbox-box"></span>
+                <span class="checkbox-label">Bug reports (Jira format)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Primary Action Button: Generate Tests -->
+          <button class="primary-generate-btn" id="btnGenerateTests">
+            <svg class="sparkle-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+            </svg>
+            <span id="generateBtnText">Generate Tests</span>
+          </button>
+        </div>
+
+      </section>
+
+      <!-- 5. BOTTOM SECTION (TABLE & COVERAGE PANELS) -->
+      <section class="bottom-main-grid">
+
+        <!-- Bottom Left: Generated Test Cases Table Panel -->
+        <div class="panel-card test-cases-table-panel">
+          <div class="table-panel-header">
+            <h2 class="panel-title">Generated Test Cases</h2>
+
+            <!-- Header Controls: Search, Filters -->
+            <div class="table-header-controls">
+              <!-- Search Input -->
+              <div class="table-search-box">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="tableSearchInput" placeholder="Search test cases..." />
+              </div>
+
+              <!-- Filter Pills -->
+              <div class="table-filter-pills">
+                <button class="table-filter-pill active" data-filter="all">All ▾</button>
+                <button class="table-filter-pill" data-filter="Functional">Functional</button>
+                <button class="table-filter-pill" data-filter="API">API</button>
+                <button class="table-filter-pill" data-filter="UI">UI</button>
+                <button class="table-filter-pill" data-filter="Edge Case">Edge Case</button>
+                <button class="table-filter-pill add-filter-pill" id="btnAddFilter">+ Add Filter ▾</button>
+              </div>
+
+              <!-- More Options Menu Button -->
+              <button class="more-options-btn" id="btnTableMoreActions" title="Export & Batch Actions">•••</button>
+            </div>
+          </div>
+
+          <!-- Table Container -->
+          <div class="table-scroll-container">
+            <table class="test-cases-table" id="testCasesTable">
+              <thead>
+                <tr>
+                  <th class="col-select"><input type="checkbox" id="selectAllCheckbox" /></th>
+                  <th class="col-num" data-sort="id"># ▾</th>
+                  <th class="col-title" data-sort="title">Test Case</th>
+                  <th class="col-type" data-sort="type">Type</th>
+                  <th class="col-req" data-sort="requirement">Requirement</th>
+                  <th class="col-status" data-sort="status">Status ▾</th>
+                  <th class="col-auto" data-sort="automation">Automation ▾</th>
+                  <th class="col-date" data-sort="last_updated">Last Updated ▾</th>
+                  <th class="col-actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="testCasesTableBody">
+                <!-- Rows injected dynamically by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Table Footer: Quick Run All & Export -->
+          <div class="table-footer-bar">
+            <span class="table-footer-summary" id="tableSummaryText">Showing 8 of 1,482 test cases</span>
+            <div class="table-footer-actions">
+              <button class="btn-secondary-sm" id="btnRunAllTests">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                Execute Suite
+              </button>
+              <button class="btn-secondary-sm" id="btnExportCsv">Export CSV</button>
+              <button class="btn-secondary-sm" id="btnExportPlaywright">Export Code</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Right: Coverage & Requirements Panel -->
+        <div class="panel-card coverage-panel">
+          <div class="coverage-panel-header">
+            <h2 class="panel-title">Coverage & Requirements</h2>
+            <div class="module-dropdown-wrapper">
+              <button class="module-dropdown-btn" id="btnModuleDropdown">
+                <span>By Module</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Horizontal Bar Meters -->
+          <div class="module-bars-list" id="moduleBarsList">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Requirement Traceability Section -->
+          <div class="traceability-section">
+            <h3 class="traceability-heading">Requirement Traceability</h3>
+
+            <div class="traceability-content-row">
+              <!-- Donut Chart Container -->
+              <div class="donut-chart-container">
+                <canvas id="traceabilityDonut" width="130" height="130"></canvas>
+                <div class="donut-center-text">
+                  <span class="donut-pct" id="donutCoveredPct">78%</span>
+                  <span class="donut-label">Covered</span>
+                </div>
+              </div>
+
+              <!-- Legend / Stats Breakdown -->
+              <div class="traceability-legend">
+                <div class="legend-item">
+                  <span class="legend-dot dot-blue"></span>
+                  <span class="legend-name">Covered</span>
+                  <span class="legend-val" id="valTraceCovered">124 (78%)</span>
+                </div>
+
+                <div class="legend-item">
+                  <span class="legend-dot dot-amber"></span>
+                  <span class="legend-name">Partial</span>
+                  <span class="legend-val" id="valTracePartial">22 (14%)</span>
+                </div>
+
+                <div class="legend-item">
+                  <span class="legend-dot dot-red"></span>
+                  <span class="legend-name">Not Covered</span>
+                  <span class="legend-val" id="valTraceNotCovered">12 (8%)</span>
+                </div>
+
+                <div class="legend-total-row">
+                  <span class="legend-total-label">Total Requirements</span>
+                  <span class="legend-total-val" id="valTraceTotal">158</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODALS & DRAWERS                                                          -->
+  <!-- ========================================================================= -->
+
+  <!-- 1. TEST CASE DETAIL & EXECUTION DRAWER -->
+  <div class="modal-backdrop" id="testDetailModal" style="display: none;">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div class="drawer-header-title-box">
+          <span class="drawer-badge" id="modalReqBadge">REQ-001</span>
+          <h2 class="drawer-title" id="modalTestTitle">Successful card payment (Visa)</h2>
+        </div>
+        <button class="drawer-close-btn" id="closeDetailDrawer">&times;</button>
+      </div>
+
+      <div class="drawer-tabs-row">
+        <button class="drawer-tab-btn active" data-dtab="steps">Test Steps</button>
+        <button class="drawer-tab-btn" data-dtab="code">Automation Script</button>
+        <button class="drawer-tab-btn" data-dtab="data">Test Data Payload</button>
+        <button class="drawer-tab-btn" data-dtab="execution">Live Execution</button>
+      </div>
+
+      <div class="drawer-body">
+        <!-- Tab 1: Steps -->
+        <div class="drawer-tab-content active" id="dtabSteps">
+          <div class="meta-section">
+            <span class="meta-label">Description:</span>
+            <p class="meta-desc" id="modalDesc"></p>
+          </div>
+          <div class="meta-section">
+            <span class="meta-label">Expected Result:</span>
+            <p class="meta-expected" id="modalExpected"></p>
+          </div>
+          <div class="meta-section">
+            <span class="meta-label">Step-by-Step Procedure:</span>
+            <ol class="steps-ordered-list" id="modalStepsList"></ol>
+          </div>
+        </div>
+
+        <!-- Tab 2: Code -->
+        <div class="drawer-tab-content" id="dtabCode">
+          <div class="code-header-row">
+            <span class="code-lang-label" id="modalCodeLang">Playwright (TypeScript)</span>
+            <button class="btn-secondary-sm" id="btnCopyCode">Copy Script</button>
+          </div>
+          <pre class="code-pre-box"><code id="modalCodeBlock"></code></pre>
+        </div>
+
+        <!-- Tab 3: Data -->
+        <div class="drawer-tab-content" id="dtabData">
+          <pre class="code-pre-box"><code id="modalDataBlock"></code></pre>
+        </div>
+
+        <!-- Tab 4: Live Execution -->
+        <div class="drawer-tab-content" id="dtabExecution">
+          <div class="execution-controls-row">
+            <button class="primary-generate-btn" id="btnRunModalTest">Run Test In Runner</button>
+            <div class="execution-status-pill" id="modalExecStatus">Ready</div>
+          </div>
+          <div class="terminal-log-box" id="modalTerminalLogs">
+            <div class="terminal-line">[IDLE] Test ready to execute on remote runner.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <div class="status-change-select-box">
+          <span>Manual Status:</span>
+          <select id="modalStatusSelect" class="form-select-dark">
+            <option value="Passed">Passed</option>
+            <option value="Failed">Failed</option>
+            <option value="Blocked">Blocked</option>
+            <option value="Not Run">Not Run</option>
+          </select>
+        </div>
+        <button class="btn-secondary-sm" id="btnPushJiraBug">Push Jira Bug</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. INTEGRATION STATUS MODAL -->
+  <div class="modal-backdrop" id="integrationModal" style="display: none;">
+    <div class="center-dialog-box">
+      <div class="dialog-header">
+        <h2 class="dialog-title" id="integModalTitle">Integration Status</h2>
+        <button class="dialog-close-btn" id="closeIntegModal">&times;</button>
+      </div>
+      <div class="dialog-body" id="integModalBody">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="dialog-footer">
+        <button class="btn-secondary-sm" id="btnIntegAction">Sync Now</button>
+        <button class="primary-generate-btn" id="closeIntegBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. DOCUMENT PREVIEW MODAL -->
+  <div class="modal-backdrop" id="docPreviewModal" style="display: none;">
+    <div class="center-dialog-box" style="max-width: 650px;">
+      <div class="dialog-header">
+        <h2 class="dialog-title" id="docModalTitle">Document Requirements Preview</h2>
+        <button class="dialog-close-btn" id="closeDocModal">&times;</button>
+      </div>
+      <div class="dialog-body" id="docModalBody">
+        <!-- Content -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div class="toast-popup" id="toastPopup" style="display: none;">
+    <span class="toast-message" id="toastMessage">Action completed</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

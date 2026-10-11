@@ -1,0 +1,6 @@
+user_id,nps_score,churn_risk,feedback_text,feature_adopted
+USR-901,2,High,"Mobile checkout always stalls on step 4; had to abandon transaction twice.",Payments
+USR-902,4,Medium,"CSV report generator failed when exporting my quarterly sales list (600 rows).",Reporting
+USR-903,8,Low,"Loving the payment dashboard speed! Transactions feel snappy and straightforward.",Payments
+USR-904,4,Medium,"Too many signup steps. Took my team 15 minutes just to get through authorization.",Onboarding
+USR-905,2,High,"Missing column headers in CSV export broke our automated nightly pipeline.",Integrations

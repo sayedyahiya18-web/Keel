@@ -1,0 +1,28 @@
+{
+  "service": "keel_client_telemetry_collector",
+  "window_start": "2026-10-06T00:00:00Z",
+  "window_end": "2026-10-09T00:00:00Z",
+  "total_captured_events": 84200,
+  "endpoint_latencies": {
+    "POST /v2/auth/verify-phone": {
+      "p50_ms": 1240,
+      "p95_ms": 8420,
+      "p99_ms": 14200,
+      "error_distribution": {
+        "HTTP_408_TIMEOUT": "84.2%",
+        "HTTP_429_TOO_MANY": "9.1%",
+        "HTTP_500_INTERNAL": "6.7%"
+      }
+    },
+    "GET /v2/workspace/bootstrap": {
+      "p50_ms": 340,
+      "p95_ms": 820,
+      "p99_ms": 1120
+    }
+  },
+  "browser_breakdown": {
+    "desktop_chrome": { "success_rate": "99.2%", "avg_latency_ms": 850 },
+    "desktop_safari": { "success_rate": "98.4%", "avg_latency_ms": 940 },
+    "mobile_safari_ios17": { "success_rate": "68.8%", "avg_latency_ms": 8420, "anomaly_flag": "CRITICAL_LATENCY_SPIKE" }
+  }
+}

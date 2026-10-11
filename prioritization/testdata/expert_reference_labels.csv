@@ -1,0 +1,61 @@
+﻿issue_id,expert_reference_priority,expert_reference_rationale,label_source
+SEC-001,P0,"Immediate security, financial integrity, payment correctness, compliance deadline, or imminent capacity risk.",Synthetic scenario label authored for testing; not a real human expert assessment.
+SEC-002,P1,"Material customer, reliability, compliance, or business risk requiring near-term action.",Synthetic scenario label authored for testing; not a real human expert assessment.
+SEC-003,P1,"Material customer, reliability, compliance, or business risk requiring near-term action.",Synthetic scenario label authored for testing; not a real human expert assessment.
+SEC-004,P1,"Material customer, reliability, compliance, or business risk requiring near-term action.",Synthetic scenario label authored for testing; not a real human expert assessment.
+INC-001,P0,"Immediate security, financial integrity, payment correctness, compliance deadline, or imminent capacity risk.",Synthetic scenario label authored for testing; not a real human expert assessment.
+INC-002,P1,"Material customer, reliability, compliance, or business risk requiring near-term action.",Synthetic scenario label authored for testing; not a real human expert assessment.
+INC-003,P1,"Material customer, reliability, compliance, or business risk requiring near-term action.",Synthetic scenario label authored for testing; not a real human expert assessment.
+INC-004,P2,Meaningful improvement or contained defect with moderate impact or urgency.,Synthetic scenario label authored for testing; not a real human expert assessment.
+DATA-001,P0,"Immediate security, financial integrity, payment correctness, compliance deadline, or imminent capacity risk.",Synthetic scenario label authored for testing; not a real human expert assessment.
+DATA-002,P2,Meaningful improvement or contained defect with moderate impact or urgency.,Synthetic scenario label authored for testing; not a real human expert assessment.
+DATA-003,P1,"Material customer, reliability, compliance, or business risk requiring near-term action.",Synthetic scenario label authored for testing; not a real human expert assessment.
+DATA-004,P2,Meaningful improvement or contained defect with moderate impact or urgency.,Synthetic scenario label authored for testing; not a real human expert assessment.
+COMP-001,P0,"Immediate security, financial integrity, payment correctness, compliance deadline, or imminent capacity risk.",Synthetic scenario label authored for testing; not a real human expert assessment.
+COMP-002,P1,"Material customer, reliability, compliance, or business risk requiring near-term action.",Synthetic scenario label authored for testing; not a real human expert assessment.
+COMP-003,P1,"Material customer, reliability, compliance, or business risk requiring near-term action.",Synthetic scenario label authored for testing; not a real human expert assessment.
+COMP-004,P3,"Lower-impact enhancement, documentation, or routine maintenance.",Synthetic scenario label authored for testing; not a real human expert assessment.
+PAY-001,P0,"Immediate security, financial integrity, payment correctness, compliance deadline, or imminent capacity risk.",Synthetic scenario label authored for testing; not a real human expert assessment.
+PAY-002,P2,Meaningful improvement or contained defect with moderate impact or urgency.,Synthetic scenario label authored for testing; not a real human expert assessment.
+PAY-003,P1,"Material customer, reliability, compliance, or business risk requiring near-term action.",Synthetic scenario label authored for testing; not a real human expert assessment.
+PAY-004,P2,Meaningful improvement or contained defect with moderate impact or urgency.,Synthetic scenario label authored for testing; not a real human expert assessment.
+AUTH-001,P1,"Material customer, reliability, compliance, or business risk requiring near-term action.",Synthetic scenario label authored for testing; not a real human expert assessment.
+AUTH-002,P2,Meaningful improvement or contained defect with moderate impact or urgency.,Synthetic scenario label authored for testing; not a real human expert assessment.
+AUTH-003,P2,Meaningful improvement or contained defect with moderate impact or urgency.,Synthetic scenario label authored for testing; not a real human expert assessment.
+UX-001,P2,Meaningful improvement or contained defect with moderate impact or urgency.,Synthetic scenario label authored for testing; not a real human expert assessment.
+UX-002,P3,"Lower-impact enhancement, documentation, or routine maintenance.",Synthetic scenario label authored for testing; not a real human expert assessment.
+UX-003,P2,Meaningful improvement or contained defect with moderate impact or urgency.,Synthetic scenario label authored for testing; not a real human expert assessment.
+UX-004,P2,Meaningful improvement or contained defect with moderate impact or urgency.,Synthetic scenario label authored for testing; not a real human expert assessment.
+API-001,P1,"Material customer, reliability, compliance, or business risk requiring near-term action.",Synthetic scenario label authored for testing; not a real human expert assessment.
+API-002,P3,"Lower-impact enhancement, documentation, or routine maintenance.",Synthetic scenario label authored for testing; not a real human expert assessment.
+API-003,P1,"Material customer, reliability, compliance, or business risk requiring near-term action.",Synthetic scenario label authored for testing; not a real human expert assessment.
+MOB-001,P1,"Material customer, reliability, compliance, or business risk requiring near-term action.",Synthetic scenario label authored for testing; not a real human expert assessment.
+MOB-002,P2,Meaningful improvement or contained defect with moderate impact or urgency.,Synthetic scenario label authored for testing; not a real human expert assessment.
+MOB-003,P3,"Lower-impact enhancement, documentation, or routine maintenance.",Synthetic scenario label authored for testing; not a real human expert assessment.
+OPS-001,P0,"Immediate security, financial integrity, payment correctness, compliance deadline, or imminent capacity risk.",Synthetic scenario label authored for testing; not a real human expert assessment.
+OPS-002,P1,"Material customer, reliability, compliance, or business risk requiring near-term action.",Synthetic scenario label authored for testing; not a real human expert assessment.
+OPS-003,P3,"Lower-impact enhancement, documentation, or routine maintenance.",Synthetic scenario label authored for testing; not a real human expert assessment.
+OPS-004,P2,Meaningful improvement or contained defect with moderate impact or urgency.,Synthetic scenario label authored for testing; not a real human expert assessment.
+BIZ-001,P1,"Material customer, reliability, compliance, or business risk requiring near-term action.",Synthetic scenario label authored for testing; not a real human expert assessment.
+BIZ-002,P2,Meaningful improvement or contained defect with moderate impact or urgency.,Synthetic scenario label authored for testing; not a real human expert assessment.
+BIZ-003,P3,"Lower-impact enhancement, documentation, or routine maintenance.",Synthetic scenario label authored for testing; not a real human expert assessment.
+SUP-001,P1,"Material customer, reliability, compliance, or business risk requiring near-term action.",Synthetic scenario label authored for testing; not a real human expert assessment.
+SUP-002,P2,Meaningful improvement or contained defect with moderate impact or urgency.,Synthetic scenario label authored for testing; not a real human expert assessment.
+SUP-003,P3,"Lower-impact enhancement, documentation, or routine maintenance.",Synthetic scenario label authored for testing; not a real human expert assessment.
+AN-001,P1,"Material customer, reliability, compliance, or business risk requiring near-term action.",Synthetic scenario label authored for testing; not a real human expert assessment.
+AN-002,P2,Meaningful improvement or contained defect with moderate impact or urgency.,Synthetic scenario label authored for testing; not a real human expert assessment.
+AN-003,P3,"Lower-impact enhancement, documentation, or routine maintenance.",Synthetic scenario label authored for testing; not a real human expert assessment.
+INT-001,P1,"Material customer, reliability, compliance, or business risk requiring near-term action.",Synthetic scenario label authored for testing; not a real human expert assessment.
+INT-002,P2,Meaningful improvement or contained defect with moderate impact or urgency.,Synthetic scenario label authored for testing; not a real human expert assessment.
+INT-003,P3,"Lower-impact enhancement, documentation, or routine maintenance.",Synthetic scenario label authored for testing; not a real human expert assessment.
+DOC-001,P2,Meaningful improvement or contained defect with moderate impact or urgency.,Synthetic scenario label authored for testing; not a real human expert assessment.
+DOC-002,P2,Meaningful improvement or contained defect with moderate impact or urgency.,Synthetic scenario label authored for testing; not a real human expert assessment.
+PERF-001,P1,"Material customer, reliability, compliance, or business risk requiring near-term action.",Synthetic scenario label authored for testing; not a real human expert assessment.
+PERF-002,P1,"Material customer, reliability, compliance, or business risk requiring near-term action.",Synthetic scenario label authored for testing; not a real human expert assessment.
+PERF-003,P3,"Lower-impact enhancement, documentation, or routine maintenance.",Synthetic scenario label authored for testing; not a real human expert assessment.
+FIN-001,P0,"Immediate security, financial integrity, payment correctness, compliance deadline, or imminent capacity risk.",Synthetic scenario label authored for testing; not a real human expert assessment.
+FIN-002,P1,"Material customer, reliability, compliance, or business risk requiring near-term action.",Synthetic scenario label authored for testing; not a real human expert assessment.
+FIN-003,P3,"Lower-impact enhancement, documentation, or routine maintenance.",Synthetic scenario label authored for testing; not a real human expert assessment.
+PROJ-001,P2,Meaningful improvement or contained defect with moderate impact or urgency.,Synthetic scenario label authored for testing; not a real human expert assessment.
+PROJ-002,P3,"Lower-impact enhancement, documentation, or routine maintenance.",Synthetic scenario label authored for testing; not a real human expert assessment.
+ML-001,P2,"Potentially useful detection improvement, but impact and urgency depend on threshold quality and false-positive costs.",Synthetic scenario label authored for testing; not a real human expert assessment.

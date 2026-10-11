@@ -1,0 +1,8 @@
+Issue Key,Issue Type,Summary,Assignee,Story Points,Sprint,Status,Tech Debt Flag
+ONB-102,Epic,Revamped Mobile Onboarding Experience,Priya Sharma,13,Sprint 35,In Progress,No
+ONB-104,Bug,Mobile Safari iOS 17 autofill freeze on 6-digit OTP,Alex Rivera,3,Sprint 35,In Progress,Yes
+ONB-108,Story,SMS carrier latency timeout fallback webhook,Elena Rostova,5,Sprint 35,In Review,No
+ONB-112,Task,Trust microcopy update on Step 3 phone verification,Priya Sharma,1,Sprint 35,To Do,No
+DEBT-402,Task,Upgrade Auth0 gateway client SDK to v4.2,Alex Rivera,2,Sprint 35,Done,Yes
+DEBT-405,Task,Optimize PostgreSQL connection pooling for token verification,Marcus Vance,4,Sprint 35,Done,Yes
+ONB-119,Story,Implement Google 1-Tap OAuth bypass,Elena Rostova,5,Sprint 36,Backlog,No

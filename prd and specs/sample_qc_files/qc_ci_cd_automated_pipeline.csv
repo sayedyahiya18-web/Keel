@@ -1,0 +1,6 @@
+pipeline_id,branch,stage,result,duration_seconds,test_passed,test_failed,coverage_pct,commit_sha
+CI-301,release/v2.4,Code Push,Passed,52,0,0,84.5,b4e892c
+CI-302,release/v2.4,Build,Passed,145,0,0,84.5,b4e892c
+CI-303,release/v2.4,Tests,Passed,320,512,8,82.1,b4e892c
+CI-304,release/v2.4,Security Scan,Passed,94,68,0,86.0,b4e892c
+CI-305,release/v2.4,Deploy,Passed,48,0,0,84.5,b4e892c

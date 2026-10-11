@@ -1,0 +1,70 @@
+{
+  "synthetic": true,
+  "records": [
+    {
+      "id": "VAR-001",
+      "summary": "Critical login service unavailable",
+      "details": "Customers cannot sign in during the incident.",
+      "type": "Incident",
+      "severity": 96,
+      "priority": "Critical",
+      "affected_users": 88,
+      "evidence": 90,
+      "story_points": 8,
+      "status": "Open",
+      "deadline": "2026-10-09"
+    },
+    {
+      "id": "VAR-002",
+      "name": "Allow users to export account history",
+      "desc": "A moderate-value feature request.",
+      "kind": "Feature",
+      "business_value": 58,
+      "urgency": 45,
+      "customers": 42,
+      "certainty": 80,
+      "size": "medium",
+      "state": "Backlog",
+      "target_date": "2026-12-01"
+    },
+    {
+      "id": "VAR-003",
+      "subject": "Update onboarding guide",
+      "body": "Documentation improvement with low urgency.",
+      "class": "Documentation",
+      "importance": 35,
+      "criticality": "Low",
+      "user_count": 15,
+      "reliability": 95,
+      "complexity": "small",
+      "resolution": "Open",
+      "due": "2026-11-20"
+    },
+    {
+      "id": "VAR-004",
+      "task": "Unexpected data loss after retry",
+      "content": "Retry path may discard unsaved changes.",
+      "category": "Bug",
+      "impact": 92,
+      "urgency": 88,
+      "reach": 55,
+      "confidence": 83,
+      "effort": 35,
+      "status": "Open",
+      "due_date": "2026-10-12"
+    },
+    {
+      "id": "VAR-005",
+      "request": "Add saved filters",
+      "notes": "Users want to save frequently used filters.",
+      "category": "Feature",
+      "impact": 52,
+      "urgency": 38,
+      "reach": 58,
+      "confidence": 85,
+      "effort": 25,
+      "status": "Backlog",
+      "due_date": "2026-12-05"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+event_id,endpoint_or_event,method,purpose,request_fields,response_or_payload,auth_required,sample_status
+API-001,/api/v1/students,POST,Create a student record,"first_name,last_name,date_of_birth,class_id,guardian_id","student_id,created_at",Yes,201 Created
+API-002,/api/v1/attendance,POST,Record daily attendance,"student_id,class_id,date,attendance_status,marked_by","attendance_id,recorded_at",Yes,201 Created
+API-003,/api/v1/fees/invoices,GET,List fee invoices for a student,"student_id,term,status","invoice_id,amount,due_date,status",Yes,200 OK
+API-004,/api/v1/payments,POST,Register a payment result,"invoice_id,amount,payment_method,transaction_reference","payment_id,payment_status,receipt_url",Yes,201 Created
+EVT-005,student.attendance.marked,EVENT,Notify guardian when attendance is recorded,"student_id,date,attendance_status","notification_id,delivery_status",System,Published

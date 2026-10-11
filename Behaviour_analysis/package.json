@@ -1,0 +1,13 @@
+{
+  "name": "keel-behaviour-analysis",
+  "version": "1.0.0",
+  "description": "KEEL Behaviour Analysis Module - Standalone App",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["keel", "behaviour-analysis", "analytics", "product-intelligence"],
+  "author": "Antigravity",
+  "license": "ISC"
+}

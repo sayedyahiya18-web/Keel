@@ -1,0 +1,7 @@
+Page URL,Device Type,Total Visitors,Avg Scroll Depth %,Click Concentration Area,Abandonment Heat Point
+/onboarding/step-1,Desktop,8420,94.2%,Email Input & SSO Buttons,None
+/onboarding/step-1,Mobile,5780,91.8%,Google 1-Tap Pill,None
+/onboarding/step-2,Desktop,7890,88.4%,PM & Eng Persona Cards,None
+/onboarding/step-2,Mobile,5200,86.1%,Persona Dropdown,None
+/onboarding/step-3,Desktop,7420,84.1%,Phone Input Box & Submit,Carrier SMS delay banner (6.2%)
+/onboarding/step-3,Mobile Safari,4680,68.8%,Disabled Verify Button (Rage clicks),OTP autofill bar lock (31.2% exit)

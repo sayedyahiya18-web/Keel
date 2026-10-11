@@ -1,0 +1,10 @@
+
+WEEKLY PRODUCT & ENGINEERING SYNC NOTES
+Date: October 6
+
+Key Discussion Points:
+1. Churn rate jumped to 7.4% in September. Funnel data shows 44.8% of signups abandon at Step 4.
+2. Engineering estimate: Simplifying onboarding to a 2-step progressive flow takes 2 weeks of effort.
+3. Customer interviews align: Users despise the 15 survey questions before seeing any value.
+4. Note the conflict: Legacy Spec SPEC-2022-V2 still states Step 4 is mandatory. Legal confirmed this is no longer required and can be replaced with optional onboarding cards inside the app.
+5. Missing Information: We need clear SLA response time limits for the CSV export feature before finalizing its PRD.

@@ -1,0 +1,896 @@
+{
+  "version": 1791694360208,
+  "metrics": {
+    "total_test_cases": 1482,
+    "total_trend": "+24%",
+    "passed": 1236,
+    "passed_pct": "83%",
+    "passed_trend": "+12%",
+    "failed": 142,
+    "failed_pct": "9.6%",
+    "failed_trend": "-12%",
+    "blocked": 38,
+    "blocked_pct": "2.6%",
+    "blocked_trend": "-4%",
+    "not_run": 66,
+    "not_run_pct": "4.5%"
+  },
+  "sources": [
+    {
+      "id": "src-1",
+      "name": "Payment_Gateway_PRD.pdf",
+      "type": "pdf",
+      "category": "PRD / Specs",
+      "size": "248 KB",
+      "badge": "PDF",
+      "icon_color": "#f43f5e",
+      "path": "sample_docs/Payment_Gateway_PRD.pdf",
+      "requirements_count": 8,
+      "selected": true,
+      "profile": {
+        "telemetry": {
+          "total": 520,
+          "passed": 450,
+          "failed": 42,
+          "blocked": 12,
+          "not_run": 16
+        },
+        "req_counts": {
+          "covered": 44,
+          "partial": 6,
+          "not_covered": 4,
+          "total": 54
+        },
+        "module_impact": {
+          "Payment Module": 92,
+          "Authentication": 40
+        },
+        "test_cases": [
+          {
+            "id": 1,
+            "title": "Successful card payment (Visa)",
+            "type": "Functional",
+            "requirement": "REQ-001",
+            "status": "Passed",
+            "automation": "Automated",
+            "last_updated": "Oct 29, 2026",
+            "source_file": "Payment_Gateway_PRD.pdf",
+            "description": "Verify valid Visa card authorization with 3D Secure challenge success.",
+            "steps": [
+              "Open checkout payment gateway modal",
+              "Enter valid 16-digit Visa card number (4111...)",
+              "Enter valid expiry date (12/28) and CVV (123)",
+              "Click 'Pay Now'",
+              "Complete 3DS OTP challenge with OTP '123456'"
+            ],
+            "expected_result": "Payment is successfully authorized; transaction record status set to CAPTURED.",
+            "test_data": {
+              "card": "4111-2222-3333-4444",
+              "exp": "12/28",
+              "cvv": "123",
+              "amount": 4900,
+              "currency": "USD"
+            },
+            "code": "import { test, expect } from '@playwright/test';\n\ntest.describe('REQ-001: Successful card payment (Visa)', () => {\n  test('should verify successful card payment (visa)', async ({ page, request }) => {\n    // Setup telemetry context\n    await page.goto('/checkout');\n    await expect(page.locator('#keel-app-root')).toBeVisible();\n\n    // Execute test steps for Functional\n    const paymentForm = page.locator('[data-testid=\"payment-form\"]');\n    await expect(paymentForm).toBeVisible();\n\n    // Trigger test action\n    await page.fill('[data-testid=\"card-input\"]', '4111222233334444');\n    await page.click('[data-testid=\"submit-payment\"]');\n\n    // Assertion verified for REQ-001\n    await expect(page.locator('.toast-notification')).toContainText('Processed');\n  });\n});"
+          },
+          {
+            "id": 2,
+            "title": "Payment with invalid card number",
+            "type": "Edge Case",
+            "requirement": "REQ-002",
+            "status": "Failed",
+            "automation": "Automated",
+            "last_updated": "Oct 29, 2026",
+            "source_file": "Payment_Gateway_PRD.pdf",
+            "description": "Verify client-side and server-side rejection of malformed Luhn algorithm card numbers.",
+            "steps": [
+              "Navigate to card payment screen",
+              "Input card number with failing checksum (4111 0000 1111 2229)",
+              "Observe inline validation feedback",
+              "Attempt to submit charge"
+            ],
+            "expected_result": "Input highlights in red; button remains disabled; 'Invalid card number' displayed.",
+            "test_data": {
+              "card": "4111-0000-1111-2229",
+              "error_code": "INVALID_LUHN_CHECKSUM"
+            },
+            "code": "import { test, expect } from '@playwright/test';\n\ntest.describe('REQ-002: Payment with invalid card number', () => {\n  test('should verify payment with invalid card number', async ({ page, request }) => {\n    // Setup telemetry context\n    await page.goto('/checkout');\n    await expect(page.locator('#keel-app-root')).toBeVisible();\n\n    // Execute test steps for Edge Case\n    const paymentForm = page.locator('[data-testid=\"payment-form\"]');\n    await expect(paymentForm).toBeVisible();\n\n    // Trigger test action\n    await page.fill('[data-testid=\"card-input\"]', '4111222233334444');\n    await page.click('[data-testid=\"submit-payment\"]');\n\n    // Assertion verified for REQ-002\n    await expect(page.locator('.toast-notification')).toContainText('Processed');\n  });\n});"
+          },
+          {
+            "id": 3,
+            "title": "UPI payment success flow",
+            "type": "Functional",
+            "requirement": "REQ-003",
+            "status": "Passed",
+            "automation": "Automated",
+            "last_updated": "Oct 28, 2026",
+            "source_file": "Payment_Gateway_PRD.pdf",
+            "description": "Verify dynamic QR generation and deep-link callback for UPI payments.",
+            "steps": [
+              "Select 'UPI' payment method tab",
+              "Trigger dynamic QR code generation",
+              "Simulate mock PSP approve callback",
+              "Verify polling catches approval under 2 seconds"
+            ],
+            "expected_result": "Order is marked paid immediately upon webhook callback.",
+            "test_data": {
+              "vpa": "customer@oksbi",
+              "amount_inr": 2499,
+              "psp": "GPay"
+            },
+            "code": "import { test, expect } from '@playwright/test';\n\ntest.describe('REQ-003: UPI payment success flow', () => {\n  test('should verify upi payment success flow', async ({ page, request }) => {\n    // Setup telemetry context\n    await page.goto('/checkout');\n    await expect(page.locator('#keel-app-root')).toBeVisible();\n\n    // Execute test steps for Functional\n    const paymentForm = page.locator('[data-testid=\"payment-form\"]');\n    await expect(paymentForm).toBeVisible();\n\n    // Trigger test action\n    await page.fill('[data-testid=\"card-input\"]', '4111222233334444');\n    await page.click('[data-testid=\"submit-payment\"]');\n\n    // Assertion verified for REQ-003\n    await expect(page.locator('.toast-notification')).toContainText('Processed');\n  });\n});"
+          },
+          {
+            "id": 4,
+            "title": "Retry after failed payment",
+            "type": "Functional",
+            "requirement": "REQ-004",
+            "status": "Passed",
+            "automation": "Automated",
+            "last_updated": "Oct 28, 2026",
+            "source_file": "Payment_Gateway_PRD.pdf",
+            "description": "Verify user can retry payment without losing cart state after temporary network decline.",
+            "steps": [
+              "Simulate gateway network timeout response (504)",
+              "Verify 'Retry Payment' call-to-action renders",
+              "User clicks 'Retry Payment'",
+              "Payment succeeds on retry attempt"
+            ],
+            "expected_result": "Transaction retry uses existing session token; cart items preserved.",
+            "test_data": {
+              "retry_attempt": 2,
+              "initial_status": "TIMEOUT",
+              "retry_status": "SUCCESS"
+            },
+            "code": "import { test, expect } from '@playwright/test';\n\ntest.describe('REQ-004: Retry after failed payment', () => {\n  test('should verify retry after failed payment', async ({ page, request }) => {\n    // Setup telemetry context\n    await page.goto('/checkout');\n    await expect(page.locator('#keel-app-root')).toBeVisible();\n\n    // Execute test steps for Functional\n    const paymentForm = page.locator('[data-testid=\"payment-form\"]');\n    await expect(paymentForm).toBeVisible();\n\n    // Trigger test action\n    await page.fill('[data-testid=\"card-input\"]', '4111222233334444');\n    await page.click('[data-testid=\"submit-payment\"]');\n\n    // Assertion verified for REQ-004\n    await expect(page.locator('.toast-notification')).toContainText('Processed');\n  });\n});"
+          },
+          {
+            "id": 5,
+            "title": "Refund to original payment method",
+            "type": "API",
+            "requirement": "REQ-005",
+            "status": "Not Run",
+            "automation": "Not Automated",
+            "last_updated": "Oct 27, 2026",
+            "source_file": "Payment_Gateway_PRD.pdf",
+            "description": "Verify /v1/payments/refund endpoint processes full and partial refunds.",
+            "steps": [
+              "Send POST request to /v1/payments/refund with valid chargeId and amount",
+              "Verify HTTP 200 response with refund reference ID",
+              "Verify ledger balance adjustment in accounting records"
+            ],
+            "expected_result": "Refund queued for processor settlement within 5-7 business days.",
+            "test_data": {
+              "charge_id": "ch_981249812",
+              "refund_amount": 4900,
+              "reason": "requested_by_customer"
+            },
+            "code": "import { test, expect } from '@playwright/test';\n\ntest.describe('REQ-005: Refund to original payment method', () => {\n  test('should verify refund to original payment method', async ({ page, request }) => {\n    // Setup telemetry context\n    await page.goto('/checkout');\n    await expect(page.locator('#keel-app-root')).toBeVisible();\n\n    // Execute test steps for API\n    const paymentForm = page.locator('[data-testid=\"payment-form\"]');\n    await expect(paymentForm).toBeVisible();\n\n    // Trigger test action\n    await page.fill('[data-testid=\"card-input\"]', '4111222233334444');\n    await page.click('[data-testid=\"submit-payment\"]');\n\n    // Assertion verified for REQ-005\n    await expect(page.locator('.toast-notification')).toContainText('Processed');\n  });\n});"
+          },
+          {
+            "id": 6,
+            "title": "Webhook signature validation",
+            "type": "Security",
+            "requirement": "REQ-006",
+            "status": "Failed",
+            "automation": "Automated",
+            "last_updated": "Oct 27, 2026",
+            "source_file": "Payment_Gateway_PRD.pdf",
+            "description": "Verify cryptographic HMAC-SHA256 signature verification rejects spoofed webhooks.",
+            "steps": [
+              "Generate forged payload with tampered payment status",
+              "Sign with invalid secret key",
+              "Send POST request to /v1/webhooks/listener",
+              "Check response status code"
+            ],
+            "expected_result": "HTTP 401 Unauthorized; security alert logged in SIEM.",
+            "test_data": {
+              "header": "X-Keel-Signature",
+              "tampered": true,
+              "expected_http_status": 401
+            },
+            "code": "import { test, expect } from '@playwright/test';\n\ntest.describe('REQ-006: Webhook signature validation', () => {\n  test('should verify webhook signature validation', async ({ page, request }) => {\n    // Setup telemetry context\n    await page.goto('/checkout');\n    await expect(page.locator('#keel-app-root')).toBeVisible();\n\n    // Execute test steps for Security\n    const paymentForm = page.locator('[data-testid=\"payment-form\"]');\n    await expect(paymentForm).toBeVisible();\n\n    // Trigger test action\n    await page.fill('[data-testid=\"card-input\"]', '4111222233334444');\n    await page.click('[data-testid=\"submit-payment\"]');\n\n    // Assertion verified for REQ-006\n    await expect(page.locator('.toast-notification')).toContainText('Processed');\n  });\n});"
+          },
+          {
+            "id": 7,
+            "title": "Concurrent payment request",
+            "type": "Performance",
+            "requirement": "REQ-007",
+            "status": "Passed",
+            "automation": "Automated",
+            "last_updated": "Oct 26, 2026",
+            "source_file": "Payment_Gateway_PRD.pdf",
+            "description": "Verify distributed idempotency lock prevents double-charge under simultaneous clicks.",
+            "steps": [
+              "Generate same Idempotency-Key header",
+              "Fire 10 concurrent requests within 50ms interval",
+              "Collect all 10 responses"
+            ],
+            "expected_result": "Exactly 1 charge authorized; 9 requests return cached response with idempotency notice.",
+            "test_data": {
+              "concurrency": 10,
+              "idempotency_key": "idemp_89210931289"
+            },
+            "code": "import { test, expect } from '@playwright/test';\n\ntest.describe('REQ-007: Concurrent payment request', () => {\n  test('should verify concurrent payment request', async ({ page, request }) => {\n    // Setup telemetry context\n    await page.goto('/checkout');\n    await expect(page.locator('#keel-app-root')).toBeVisible();\n\n    // Execute test steps for Performance\n    const paymentForm = page.locator('[data-testid=\"payment-form\"]');\n    await expect(paymentForm).toBeVisible();\n\n    // Trigger test action\n    await page.fill('[data-testid=\"card-input\"]', '4111222233334444');\n    await page.click('[data-testid=\"submit-payment\"]');\n\n    // Assertion verified for REQ-007\n    await expect(page.locator('.toast-notification')).toContainText('Processed');\n  });\n});"
+          },
+          {
+            "id": 8,
+            "title": "Payment timeout handling",
+            "type": "Edge Case",
+            "requirement": "REQ-008",
+            "status": "Blocked",
+            "automation": "Not Automated",
+            "last_updated": "Oct 26, 2026",
+            "source_file": "Payment_Gateway_PRD.pdf",
+            "description": "Verify checkout handles processor delays exceeding 90 seconds gracefully.",
+            "steps": [
+              "Induce artificial 95s latency on upstream banking partner",
+              "Verify frontend progress indicator does not freeze",
+              "Verify transition to 'Processing In Background' status"
+            ],
+            "expected_result": "User informed transaction is processing; webhook reconciliation email scheduled.",
+            "test_data": {
+              "timeout_ms": 90000,
+              "fallback_state": "PENDING_RECONCILIATION"
+            },
+            "code": "import { test, expect } from '@playwright/test';\n\ntest.describe('REQ-008: Payment timeout handling', () => {\n  test('should verify payment timeout handling', async ({ page, request }) => {\n    // Setup telemetry context\n    await page.goto('/checkout');\n    await expect(page.locator('#keel-app-root')).toBeVisible();\n\n    // Execute test steps for Edge Case\n    const paymentForm = page.locator('[data-testid=\"payment-form\"]');\n    await expect(paymentForm).toBeVisible();\n\n    // Trigger test action\n    await page.fill('[data-testid=\"card-input\"]', '4111222233334444');\n    await page.click('[data-testid=\"submit-payment\"]');\n\n    // Assertion verified for REQ-008\n    await expect(page.locator('.toast-notification')).toContainText('Processed');\n  });\n});"
+          }
+        ]
+      }
+    },
+    {
+      "id": "src-2",
+      "name": "User_Stories_v2.pdf",
+      "type": "pdf",
+      "category": "User Stories",
+      "size": "194 KB",
+      "badge": "PDF",
+      "icon_color": "#f43f5e",
+      "path": "sample_docs/User_Stories_v2.pdf",
+      "requirements_count": 4,
+      "selected": true,
+      "profile": {
+        "telemetry": {
+          "total": 410,
+          "passed": 360,
+          "failed": 28,
+          "blocked": 10,
+          "not_run": 12
+        },
+        "req_counts": {
+          "covered": 36,
+          "partial": 7,
+          "not_covered": 3,
+          "total": 46
+        },
+        "module_impact": {
+          "Authentication": 48,
+          "User Management": 76
+        },
+        "test_cases": [
+          {
+            "id": 9,
+            "title": "3D Secure OTP verification modal",
+            "type": "UI / E2E",
+            "requirement": "US-101",
+            "status": "Passed",
+            "automation": "Automated",
+            "last_updated": "Oct 29, 2026",
+            "source_file": "User_Stories_v2.pdf",
+            "description": "Verify 3DS challenge frame displays correctly with resend OTP timer.",
+            "steps": [
+              "Trigger card payment requiring 3DS",
+              "Modal renders with iframe",
+              "Input OTP 123456",
+              "Submit"
+            ],
+            "expected_result": "Modal dismisses and order completes.",
+            "test_data": {
+              "otp": "123456"
+            },
+            "code": "import { test, expect } from '@playwright/test';\n\ntest.describe('US-101: 3D Secure OTP verification modal', () => {\n  test('should verify 3d secure otp verification modal', async ({ page, request }) => {\n    // Setup telemetry context\n    await page.goto('/checkout');\n    await expect(page.locator('#keel-app-root')).toBeVisible();\n\n    // Execute test steps for UI / E2E\n    const paymentForm = page.locator('[data-testid=\"payment-form\"]');\n    await expect(paymentForm).toBeVisible();\n\n    // Trigger test action\n    await page.fill('[data-testid=\"card-input\"]', '4111222233334444');\n    await page.click('[data-testid=\"submit-payment\"]');\n\n    // Assertion verified for US-101\n    await expect(page.locator('.toast-notification')).toContainText('Processed');\n  });\n});"
+          },
+          {
+            "id": 10,
+            "title": "Inline card input error feedback",
+            "type": "Edge Case",
+            "requirement": "US-102",
+            "status": "Passed",
+            "automation": "Automated",
+            "last_updated": "Oct 28, 2026",
+            "source_file": "User_Stories_v2.pdf",
+            "description": "Verify user receives instant red boundary feedback on invalid card digits.",
+            "steps": [
+              "Type incomplete card digits",
+              "Blur input field",
+              "Check aria-invalid attribute"
+            ],
+            "expected_result": "Field shows red border and error text.",
+            "test_data": {
+              "invalid_input": "4111"
+            },
+            "code": "import { test, expect } from '@playwright/test';\n\ntest.describe('US-102: Inline card input error feedback', () => {\n  test('should verify inline card input error feedback', async ({ page, request }) => {\n    // Setup telemetry context\n    await page.goto('/checkout');\n    await expect(page.locator('#keel-app-root')).toBeVisible();\n\n    // Execute test steps for Edge Case\n    const paymentForm = page.locator('[data-testid=\"payment-form\"]');\n    await expect(paymentForm).toBeVisible();\n\n    // Trigger test action\n    await page.fill('[data-testid=\"card-input\"]', '4111222233334444');\n    await page.click('[data-testid=\"submit-payment\"]');\n\n    // Assertion verified for US-102\n    await expect(page.locator('.toast-notification')).toContainText('Processed');\n  });\n});"
+          }
+        ]
+      }
+    },
+    {
+      "id": "src-3",
+      "name": "API_Docs.yaml",
+      "type": "yaml",
+      "category": "APIs",
+      "size": "64 KB",
+      "badge": "YAML",
+      "icon_color": "#8b5cf6",
+      "path": "sample_docs/API_Docs.yaml",
+      "requirements_count": 3,
+      "selected": true,
+      "profile": {
+        "telemetry": {
+          "total": 330,
+          "passed": 270,
+          "failed": 44,
+          "blocked": 6,
+          "not_run": 10
+        },
+        "req_counts": {
+          "covered": 26,
+          "partial": 5,
+          "not_covered": 3,
+          "total": 34
+        },
+        "module_impact": {
+          "Notifications": 64,
+          "Reports": 58
+        },
+        "test_cases": [
+          {
+            "id": 11,
+            "title": "Payment charge schema contract validation",
+            "type": "API",
+            "requirement": "API-001",
+            "status": "Passed",
+            "automation": "Automated",
+            "last_updated": "Oct 28, 2026",
+            "source_file": "API_Docs.yaml",
+            "description": "Verify /v1/payments/charge strictly adheres to OpenAPI schema definition.",
+            "steps": [
+              "Send POST request with valid schema",
+              "Assert response status 200",
+              "Validate JSON schema"
+            ],
+            "expected_result": "All required properties verified in payload response.",
+            "test_data": {
+              "amount": 4900,
+              "currency": "USD"
+            },
+            "code": "import { test, expect } from '@playwright/test';\n\ntest.describe('API-001: Payment charge schema contract validation', () => {\n  test('should verify payment charge schema contract validation', async ({ page, request }) => {\n    // Setup telemetry context\n    await page.goto('/checkout');\n    await expect(page.locator('#keel-app-root')).toBeVisible();\n\n    // Execute test steps for API\n    const paymentForm = page.locator('[data-testid=\"payment-form\"]');\n    await expect(paymentForm).toBeVisible();\n\n    // Trigger test action\n    await page.fill('[data-testid=\"card-input\"]', '4111222233334444');\n    await page.click('[data-testid=\"submit-payment\"]');\n\n    // Assertion verified for API-001\n    await expect(page.locator('.toast-notification')).toContainText('Processed');\n  });\n});"
+          },
+          {
+            "id": 12,
+            "title": "Webhook receiver token authorization",
+            "type": "Security",
+            "requirement": "API-002",
+            "status": "Failed",
+            "automation": "Automated",
+            "last_updated": "Oct 27, 2026",
+            "source_file": "API_Docs.yaml",
+            "description": "Verify unauthorized webhook ping without secret key is rejected with 401.",
+            "steps": [
+              "POST to /v1/webhooks/listener with empty secret",
+              "Assert 401 Unauthorized"
+            ],
+            "expected_result": "Server immediately drops connection and rejects payload.",
+            "test_data": {
+              "header": "None"
+            },
+            "code": "import { test, expect } from '@playwright/test';\n\ntest.describe('API-002: Webhook receiver token authorization', () => {\n  test('should verify webhook receiver token authorization', async ({ page, request }) => {\n    // Setup telemetry context\n    await page.goto('/checkout');\n    await expect(page.locator('#keel-app-root')).toBeVisible();\n\n    // Execute test steps for Security\n    const paymentForm = page.locator('[data-testid=\"payment-form\"]');\n    await expect(paymentForm).toBeVisible();\n\n    // Trigger test action\n    await page.fill('[data-testid=\"card-input\"]', '4111222233334444');\n    await page.click('[data-testid=\"submit-payment\"]');\n\n    // Assertion verified for API-002\n    await expect(page.locator('.toast-notification')).toContainText('Processed');\n  });\n});"
+          }
+        ]
+      }
+    },
+    {
+      "id": "src-4",
+      "name": "UI_Flows.fig",
+      "type": "figma",
+      "category": "Figma",
+      "size": "512 KB",
+      "badge": "FIG",
+      "icon_color": "#ec4899",
+      "path": "sample_docs/UI_Flows.fig",
+      "requirements_count": 4,
+      "selected": true,
+      "profile": {
+        "telemetry": {
+          "total": 222,
+          "passed": 156,
+          "failed": 28,
+          "blocked": 10,
+          "not_run": 28
+        },
+        "req_counts": {
+          "covered": 18,
+          "partial": 4,
+          "not_covered": 2,
+          "total": 24
+        },
+        "module_impact": {
+          "Admin Panel": 52
+        },
+        "test_cases": [
+          {
+            "id": 13,
+            "title": "Responsive layout across mobile & tablet",
+            "type": "UI / E2E",
+            "requirement": "FIG-001",
+            "status": "Passed",
+            "automation": "Automated",
+            "last_updated": "Oct 26, 2026",
+            "source_file": "UI_Flows.fig",
+            "description": "Verify checkout sheet renders cleanly on 375px mobile viewport without overflow.",
+            "steps": [
+              "Set viewport to 375x812",
+              "Assert no horizontal scrollbar",
+              "Verify action buttons stacked"
+            ],
+            "expected_result": "All form inputs fit container cleanly.",
+            "test_data": {
+              "viewport": "375x812"
+            },
+            "code": "import { test, expect } from '@playwright/test';\n\ntest.describe('FIG-001: Responsive layout across mobile & tablet', () => {\n  test('should verify responsive layout across mobile & tablet', async ({ page, request }) => {\n    // Setup telemetry context\n    await page.goto('/checkout');\n    await expect(page.locator('#keel-app-root')).toBeVisible();\n\n    // Execute test steps for UI / E2E\n    const paymentForm = page.locator('[data-testid=\"payment-form\"]');\n    await expect(paymentForm).toBeVisible();\n\n    // Trigger test action\n    await page.fill('[data-testid=\"card-input\"]', '4111222233334444');\n    await page.click('[data-testid=\"submit-payment\"]');\n\n    // Assertion verified for FIG-001\n    await expect(page.locator('.toast-notification')).toContainText('Processed');\n  });\n});"
+          }
+        ]
+      }
+    }
+  ],
+  "active_source_tab": "PRD / Specs",
+  "test_types": [
+    {
+      "id": "functional",
+      "title": "Functional",
+      "desc": "Test core functionality and flows",
+      "icon": "check-square",
+      "checked": true,
+      "color": "#38bdf8"
+    },
+    {
+      "id": "api",
+      "title": "API",
+      "desc": "Test endpoints and integrations",
+      "icon": "git-branch",
+      "checked": true,
+      "color": "#f97316"
+    },
+    {
+      "id": "ui_e2e",
+      "title": "UI / E2E",
+      "desc": "Simulate real user journeys",
+      "icon": "monitor",
+      "checked": true,
+      "color": "#10b981"
+    },
+    {
+      "id": "regression",
+      "title": "Regression",
+      "desc": "Prevent future breakages",
+      "icon": "shield-check",
+      "checked": true,
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "performance",
+      "title": "Performance",
+      "desc": "Load and stress tests",
+      "icon": "activity",
+      "checked": false,
+      "color": "#3b82f6"
+    },
+    {
+      "id": "security",
+      "title": "Security",
+      "desc": "Identify vulnerabilities",
+      "icon": "lock",
+      "checked": false,
+      "color": "#eab308"
+    },
+    {
+      "id": "accessibility",
+      "title": "Accessibility",
+      "desc": "Ensure inclusive design",
+      "icon": "users",
+      "checked": false,
+      "color": "#eab308"
+    },
+    {
+      "id": "test_data",
+      "title": "Test Data",
+      "desc": "Generate realistic test data",
+      "icon": "database",
+      "checked": false,
+      "color": "#14b8a6"
+    }
+  ],
+  "generation_settings": {
+    "model": "GPT-4o (High Quality)",
+    "include_edge_cases": true,
+    "map_to_requirements": true,
+    "include_test_data": true,
+    "automation_framework": "Playwright (TypeScript)",
+    "output_formats": {
+      "test_cases_csv": true,
+      "automation_code": true,
+      "traceability_matrix": true,
+      "jira_bugs": true
+    }
+  },
+  "coverage_by_module": [
+    {
+      "module": "Payment Module",
+      "coverage": 92
+    },
+    {
+      "module": "Authentication",
+      "coverage": 88
+    },
+    {
+      "module": "User Management",
+      "coverage": 76
+    },
+    {
+      "module": "Notifications",
+      "coverage": 64
+    },
+    {
+      "module": "Reports",
+      "coverage": 58
+    },
+    {
+      "module": "Admin Panel",
+      "coverage": 52
+    }
+  ],
+  "traceability": {
+    "covered": 124,
+    "covered_pct": 78,
+    "partial": 22,
+    "partial_pct": 13,
+    "not_covered": 12,
+    "not_covered_pct": 7,
+    "total_requirements": 158
+  },
+  "integrations": {
+    "jira": {
+      "name": "Jira",
+      "connected": true,
+      "project": "KEEL-PAY",
+      "synced_issues": 42,
+      "color": "#0052CC"
+    },
+    "figma": {
+      "name": "Figma",
+      "connected": true,
+      "file": "Checkout Flow v3.1",
+      "synced_frames": 18,
+      "color": "#F24E1E"
+    },
+    "github": {
+      "name": "GitHub",
+      "connected": true,
+      "repo": "keel-core/payment-engine",
+      "branch": "main",
+      "commit": "a9f82d",
+      "color": "#FFFFFF"
+    },
+    "cicd": {
+      "name": "CI/CD",
+      "connected": true,
+      "runner": "GitHub Actions #1482",
+      "status": "Passing",
+      "color": "#9333EA"
+    },
+    "postman": {
+      "name": "Postman",
+      "connected": true,
+      "collection": "Keel Payment API v3",
+      "endpoints": 28,
+      "color": "#FF6C37"
+    }
+  },
+  "test_cases": [
+    {
+      "id": 1,
+      "title": "Successful card payment (Visa)",
+      "type": "Functional",
+      "requirement": "REQ-001",
+      "status": "Passed",
+      "automation": "Automated",
+      "last_updated": "Oct 29, 2026",
+      "source_file": "Payment_Gateway_PRD.pdf",
+      "description": "Verify valid Visa card authorization with 3D Secure challenge success.",
+      "steps": [
+        "Open checkout payment gateway modal",
+        "Enter valid 16-digit Visa card number (4111...)",
+        "Enter valid expiry date (12/28) and CVV (123)",
+        "Click 'Pay Now'",
+        "Complete 3DS OTP challenge with OTP '123456'"
+      ],
+      "expected_result": "Payment is successfully authorized; transaction record status set to CAPTURED.",
+      "test_data": {
+        "card": "4111-2222-3333-4444",
+        "exp": "12/28",
+        "cvv": "123",
+        "amount": 4900,
+        "currency": "USD"
+      },
+      "code": "import { test, expect } from '@playwright/test';\n\ntest.describe('REQ-001: Successful card payment (Visa)', () => {\n  test('should verify successful card payment (visa)', async ({ page, request }) => {\n    // Setup telemetry context\n    await page.goto('/checkout');\n    await expect(page.locator('#keel-app-root')).toBeVisible();\n\n    // Execute test steps for Functional\n    const paymentForm = page.locator('[data-testid=\"payment-form\"]');\n    await expect(paymentForm).toBeVisible();\n\n    // Trigger test action\n    await page.fill('[data-testid=\"card-input\"]', '4111222233334444');\n    await page.click('[data-testid=\"submit-payment\"]');\n\n    // Assertion verified for REQ-001\n    await expect(page.locator('.toast-notification')).toContainText('Processed');\n  });\n});"
+    },
+    {
+      "id": 2,
+      "title": "Payment with invalid card number",
+      "type": "Edge Case",
+      "requirement": "REQ-002",
+      "status": "Failed",
+      "automation": "Automated",
+      "last_updated": "Oct 29, 2026",
+      "source_file": "Payment_Gateway_PRD.pdf",
+      "description": "Verify client-side and server-side rejection of malformed Luhn algorithm card numbers.",
+      "steps": [
+        "Navigate to card payment screen",
+        "Input card number with failing checksum (4111 0000 1111 2229)",
+        "Observe inline validation feedback",
+        "Attempt to submit charge"
+      ],
+      "expected_result": "Input highlights in red; button remains disabled; 'Invalid card number' displayed.",
+      "test_data": {
+        "card": "4111-0000-1111-2229",
+        "error_code": "INVALID_LUHN_CHECKSUM"
+      },
+      "code": "import { test, expect } from '@playwright/test';\n\ntest.describe('REQ-002: Payment with invalid card number', () => {\n  test('should verify payment with invalid card number', async ({ page, request }) => {\n    // Setup telemetry context\n    await page.goto('/checkout');\n    await expect(page.locator('#keel-app-root')).toBeVisible();\n\n    // Execute test steps for Edge Case\n    const paymentForm = page.locator('[data-testid=\"payment-form\"]');\n    await expect(paymentForm).toBeVisible();\n\n    // Trigger test action\n    await page.fill('[data-testid=\"card-input\"]', '4111222233334444');\n    await page.click('[data-testid=\"submit-payment\"]');\n\n    // Assertion verified for REQ-002\n    await expect(page.locator('.toast-notification')).toContainText('Processed');\n  });\n});"
+    },
+    {
+      "id": 3,
+      "title": "UPI payment success flow",
+      "type": "Functional",
+      "requirement": "REQ-003",
+      "status": "Passed",
+      "automation": "Automated",
+      "last_updated": "Oct 28, 2026",
+      "source_file": "Payment_Gateway_PRD.pdf",
+      "description": "Verify dynamic QR generation and deep-link callback for UPI payments.",
+      "steps": [
+        "Select 'UPI' payment method tab",
+        "Trigger dynamic QR code generation",
+        "Simulate mock PSP approve callback",
+        "Verify polling catches approval under 2 seconds"
+      ],
+      "expected_result": "Order is marked paid immediately upon webhook callback.",
+      "test_data": {
+        "vpa": "customer@oksbi",
+        "amount_inr": 2499,
+        "psp": "GPay"
+      },
+      "code": "import { test, expect } from '@playwright/test';\n\ntest.describe('REQ-003: UPI payment success flow', () => {\n  test('should verify upi payment success flow', async ({ page, request }) => {\n    // Setup telemetry context\n    await page.goto('/checkout');\n    await expect(page.locator('#keel-app-root')).toBeVisible();\n\n    // Execute test steps for Functional\n    const paymentForm = page.locator('[data-testid=\"payment-form\"]');\n    await expect(paymentForm).toBeVisible();\n\n    // Trigger test action\n    await page.fill('[data-testid=\"card-input\"]', '4111222233334444');\n    await page.click('[data-testid=\"submit-payment\"]');\n\n    // Assertion verified for REQ-003\n    await expect(page.locator('.toast-notification')).toContainText('Processed');\n  });\n});"
+    },
+    {
+      "id": 4,
+      "title": "Retry after failed payment",
+      "type": "Functional",
+      "requirement": "REQ-004",
+      "status": "Passed",
+      "automation": "Automated",
+      "last_updated": "Oct 28, 2026",
+      "source_file": "Payment_Gateway_PRD.pdf",
+      "description": "Verify user can retry payment without losing cart state after temporary network decline.",
+      "steps": [
+        "Simulate gateway network timeout response (504)",
+        "Verify 'Retry Payment' call-to-action renders",
+        "User clicks 'Retry Payment'",
+        "Payment succeeds on retry attempt"
+      ],
+      "expected_result": "Transaction retry uses existing session token; cart items preserved.",
+      "test_data": {
+        "retry_attempt": 2,
+        "initial_status": "TIMEOUT",
+        "retry_status": "SUCCESS"
+      },
+      "code": "import { test, expect } from '@playwright/test';\n\ntest.describe('REQ-004: Retry after failed payment', () => {\n  test('should verify retry after failed payment', async ({ page, request }) => {\n    // Setup telemetry context\n    await page.goto('/checkout');\n    await expect(page.locator('#keel-app-root')).toBeVisible();\n\n    // Execute test steps for Functional\n    const paymentForm = page.locator('[data-testid=\"payment-form\"]');\n    await expect(paymentForm).toBeVisible();\n\n    // Trigger test action\n    await page.fill('[data-testid=\"card-input\"]', '4111222233334444');\n    await page.click('[data-testid=\"submit-payment\"]');\n\n    // Assertion verified for REQ-004\n    await expect(page.locator('.toast-notification')).toContainText('Processed');\n  });\n});"
+    },
+    {
+      "id": 5,
+      "title": "Refund to original payment method",
+      "type": "API",
+      "requirement": "REQ-005",
+      "status": "Not Run",
+      "automation": "Not Automated",
+      "last_updated": "Oct 27, 2026",
+      "source_file": "Payment_Gateway_PRD.pdf",
+      "description": "Verify /v1/payments/refund endpoint processes full and partial refunds.",
+      "steps": [
+        "Send POST request to /v1/payments/refund with valid chargeId and amount",
+        "Verify HTTP 200 response with refund reference ID",
+        "Verify ledger balance adjustment in accounting records"
+      ],
+      "expected_result": "Refund queued for processor settlement within 5-7 business days.",
+      "test_data": {
+        "charge_id": "ch_981249812",
+        "refund_amount": 4900,
+        "reason": "requested_by_customer"
+      },
+      "code": "import { test, expect } from '@playwright/test';\n\ntest.describe('REQ-005: Refund to original payment method', () => {\n  test('should verify refund to original payment method', async ({ page, request }) => {\n    // Setup telemetry context\n    await page.goto('/checkout');\n    await expect(page.locator('#keel-app-root')).toBeVisible();\n\n    // Execute test steps for API\n    const paymentForm = page.locator('[data-testid=\"payment-form\"]');\n    await expect(paymentForm).toBeVisible();\n\n    // Trigger test action\n    await page.fill('[data-testid=\"card-input\"]', '4111222233334444');\n    await page.click('[data-testid=\"submit-payment\"]');\n\n    // Assertion verified for REQ-005\n    await expect(page.locator('.toast-notification')).toContainText('Processed');\n  });\n});"
+    },
+    {
+      "id": 6,
+      "title": "Webhook signature validation",
+      "type": "Security",
+      "requirement": "REQ-006",
+      "status": "Failed",
+      "automation": "Automated",
+      "last_updated": "Oct 27, 2026",
+      "source_file": "Payment_Gateway_PRD.pdf",
+      "description": "Verify cryptographic HMAC-SHA256 signature verification rejects spoofed webhooks.",
+      "steps": [
+        "Generate forged payload with tampered payment status",
+        "Sign with invalid secret key",
+        "Send POST request to /v1/webhooks/listener",
+        "Check response status code"
+      ],
+      "expected_result": "HTTP 401 Unauthorized; security alert logged in SIEM.",
+      "test_data": {
+        "header": "X-Keel-Signature",
+        "tampered": true,
+        "expected_http_status": 401
+      },
+      "code": "import { test, expect } from '@playwright/test';\n\ntest.describe('REQ-006: Webhook signature validation', () => {\n  test('should verify webhook signature validation', async ({ page, request }) => {\n    // Setup telemetry context\n    await page.goto('/checkout');\n    await expect(page.locator('#keel-app-root')).toBeVisible();\n\n    // Execute test steps for Security\n    const paymentForm = page.locator('[data-testid=\"payment-form\"]');\n    await expect(paymentForm).toBeVisible();\n\n    // Trigger test action\n    await page.fill('[data-testid=\"card-input\"]', '4111222233334444');\n    await page.click('[data-testid=\"submit-payment\"]');\n\n    // Assertion verified for REQ-006\n    await expect(page.locator('.toast-notification')).toContainText('Processed');\n  });\n});"
+    },
+    {
+      "id": 7,
+      "title": "Concurrent payment request",
+      "type": "Performance",
+      "requirement": "REQ-007",
+      "status": "Passed",
+      "automation": "Automated",
+      "last_updated": "Oct 26, 2026",
+      "source_file": "Payment_Gateway_PRD.pdf",
+      "description": "Verify distributed idempotency lock prevents double-charge under simultaneous clicks.",
+      "steps": [
+        "Generate same Idempotency-Key header",
+        "Fire 10 concurrent requests within 50ms interval",
+        "Collect all 10 responses"
+      ],
+      "expected_result": "Exactly 1 charge authorized; 9 requests return cached response with idempotency notice.",
+      "test_data": {
+        "concurrency": 10,
+        "idempotency_key": "idemp_89210931289"
+      },
+      "code": "import { test, expect } from '@playwright/test';\n\ntest.describe('REQ-007: Concurrent payment request', () => {\n  test('should verify concurrent payment request', async ({ page, request }) => {\n    // Setup telemetry context\n    await page.goto('/checkout');\n    await expect(page.locator('#keel-app-root')).toBeVisible();\n\n    // Execute test steps for Performance\n    const paymentForm = page.locator('[data-testid=\"payment-form\"]');\n    await expect(paymentForm).toBeVisible();\n\n    // Trigger test action\n    await page.fill('[data-testid=\"card-input\"]', '4111222233334444');\n    await page.click('[data-testid=\"submit-payment\"]');\n\n    // Assertion verified for REQ-007\n    await expect(page.locator('.toast-notification')).toContainText('Processed');\n  });\n});"
+    },
+    {
+      "id": 8,
+      "title": "Payment timeout handling",
+      "type": "Edge Case",
+      "requirement": "REQ-008",
+      "status": "Blocked",
+      "automation": "Not Automated",
+      "last_updated": "Oct 26, 2026",
+      "source_file": "Payment_Gateway_PRD.pdf",
+      "description": "Verify checkout handles processor delays exceeding 90 seconds gracefully.",
+      "steps": [
+        "Induce artificial 95s latency on upstream banking partner",
+        "Verify frontend progress indicator does not freeze",
+        "Verify transition to 'Processing In Background' status"
+      ],
+      "expected_result": "User informed transaction is processing; webhook reconciliation email scheduled.",
+      "test_data": {
+        "timeout_ms": 90000,
+        "fallback_state": "PENDING_RECONCILIATION"
+      },
+      "code": "import { test, expect } from '@playwright/test';\n\ntest.describe('REQ-008: Payment timeout handling', () => {\n  test('should verify payment timeout handling', async ({ page, request }) => {\n    // Setup telemetry context\n    await page.goto('/checkout');\n    await expect(page.locator('#keel-app-root')).toBeVisible();\n\n    // Execute test steps for Edge Case\n    const paymentForm = page.locator('[data-testid=\"payment-form\"]');\n    await expect(paymentForm).toBeVisible();\n\n    // Trigger test action\n    await page.fill('[data-testid=\"card-input\"]', '4111222233334444');\n    await page.click('[data-testid=\"submit-payment\"]');\n\n    // Assertion verified for REQ-008\n    await expect(page.locator('.toast-notification')).toContainText('Processed');\n  });\n});"
+    },
+    {
+      "id": 9,
+      "title": "3D Secure OTP verification modal",
+      "type": "UI / E2E",
+      "requirement": "US-101",
+      "status": "Passed",
+      "automation": "Automated",
+      "last_updated": "Oct 29, 2026",
+      "source_file": "User_Stories_v2.pdf",
+      "description": "Verify 3DS challenge frame displays correctly with resend OTP timer.",
+      "steps": [
+        "Trigger card payment requiring 3DS",
+        "Modal renders with iframe",
+        "Input OTP 123456",
+        "Submit"
+      ],
+      "expected_result": "Modal dismisses and order completes.",
+      "test_data": {
+        "otp": "123456"
+      },
+      "code": "import { test, expect } from '@playwright/test';\n\ntest.describe('US-101: 3D Secure OTP verification modal', () => {\n  test('should verify 3d secure otp verification modal', async ({ page, request }) => {\n    // Setup telemetry context\n    await page.goto('/checkout');\n    await expect(page.locator('#keel-app-root')).toBeVisible();\n\n    // Execute test steps for UI / E2E\n    const paymentForm = page.locator('[data-testid=\"payment-form\"]');\n    await expect(paymentForm).toBeVisible();\n\n    // Trigger test action\n    await page.fill('[data-testid=\"card-input\"]', '4111222233334444');\n    await page.click('[data-testid=\"submit-payment\"]');\n\n    // Assertion verified for US-101\n    await expect(page.locator('.toast-notification')).toContainText('Processed');\n  });\n});"
+    },
+    {
+      "id": 10,
+      "title": "Inline card input error feedback",
+      "type": "Edge Case",
+      "requirement": "US-102",
+      "status": "Passed",
+      "automation": "Automated",
+      "last_updated": "Oct 28, 2026",
+      "source_file": "User_Stories_v2.pdf",
+      "description": "Verify user receives instant red boundary feedback on invalid card digits.",
+      "steps": [
+        "Type incomplete card digits",
+        "Blur input field",
+        "Check aria-invalid attribute"
+      ],
+      "expected_result": "Field shows red border and error text.",
+      "test_data": {
+        "invalid_input": "4111"
+      },
+      "code": "import { test, expect } from '@playwright/test';\n\ntest.describe('US-102: Inline card input error feedback', () => {\n  test('should verify inline card input error feedback', async ({ page, request }) => {\n    // Setup telemetry context\n    await page.goto('/checkout');\n    await expect(page.locator('#keel-app-root')).toBeVisible();\n\n    // Execute test steps for Edge Case\n    const paymentForm = page.locator('[data-testid=\"payment-form\"]');\n    await expect(paymentForm).toBeVisible();\n\n    // Trigger test action\n    await page.fill('[data-testid=\"card-input\"]', '4111222233334444');\n    await page.click('[data-testid=\"submit-payment\"]');\n\n    // Assertion verified for US-102\n    await expect(page.locator('.toast-notification')).toContainText('Processed');\n  });\n});"
+    },
+    {
+      "id": 11,
+      "title": "Payment charge schema contract validation",
+      "type": "API",
+      "requirement": "API-001",
+      "status": "Passed",
+      "automation": "Automated",
+      "last_updated": "Oct 28, 2026",
+      "source_file": "API_Docs.yaml",
+      "description": "Verify /v1/payments/charge strictly adheres to OpenAPI schema definition.",
+      "steps": [
+        "Send POST request with valid schema",
+        "Assert response status 200",
+        "Validate JSON schema"
+      ],
+      "expected_result": "All required properties verified in payload response.",
+      "test_data": {
+        "amount": 4900,
+        "currency": "USD"
+      },
+      "code": "import { test, expect } from '@playwright/test';\n\ntest.describe('API-001: Payment charge schema contract validation', () => {\n  test('should verify payment charge schema contract validation', async ({ page, request }) => {\n    // Setup telemetry context\n    await page.goto('/checkout');\n    await expect(page.locator('#keel-app-root')).toBeVisible();\n\n    // Execute test steps for API\n    const paymentForm = page.locator('[data-testid=\"payment-form\"]');\n    await expect(paymentForm).toBeVisible();\n\n    // Trigger test action\n    await page.fill('[data-testid=\"card-input\"]', '4111222233334444');\n    await page.click('[data-testid=\"submit-payment\"]');\n\n    // Assertion verified for API-001\n    await expect(page.locator('.toast-notification')).toContainText('Processed');\n  });\n});"
+    },
+    {
+      "id": 12,
+      "title": "Webhook receiver token authorization",
+      "type": "Security",
+      "requirement": "API-002",
+      "status": "Failed",
+      "automation": "Automated",
+      "last_updated": "Oct 27, 2026",
+      "source_file": "API_Docs.yaml",
+      "description": "Verify unauthorized webhook ping without secret key is rejected with 401.",
+      "steps": [
+        "POST to /v1/webhooks/listener with empty secret",
+        "Assert 401 Unauthorized"
+      ],
+      "expected_result": "Server immediately drops connection and rejects payload.",
+      "test_data": {
+        "header": "None"
+      },
+      "code": "import { test, expect } from '@playwright/test';\n\ntest.describe('API-002: Webhook receiver token authorization', () => {\n  test('should verify webhook receiver token authorization', async ({ page, request }) => {\n    // Setup telemetry context\n    await page.goto('/checkout');\n    await expect(page.locator('#keel-app-root')).toBeVisible();\n\n    // Execute test steps for Security\n    const paymentForm = page.locator('[data-testid=\"payment-form\"]');\n    await expect(paymentForm).toBeVisible();\n\n    // Trigger test action\n    await page.fill('[data-testid=\"card-input\"]', '4111222233334444');\n    await page.click('[data-testid=\"submit-payment\"]');\n\n    // Assertion verified for API-002\n    await expect(page.locator('.toast-notification')).toContainText('Processed');\n  });\n});"
+    },
+    {
+      "id": 13,
+      "title": "Responsive layout across mobile & tablet",
+      "type": "UI / E2E",
+      "requirement": "FIG-001",
+      "status": "Passed",
+      "automation": "Automated",
+      "last_updated": "Oct 26, 2026",
+      "source_file": "UI_Flows.fig",
+      "description": "Verify checkout sheet renders cleanly on 375px mobile viewport without overflow.",
+      "steps": [
+        "Set viewport to 375x812",
+        "Assert no horizontal scrollbar",
+        "Verify action buttons stacked"
+      ],
+      "expected_result": "All form inputs fit container cleanly.",
+      "test_data": {
+        "viewport": "375x812"
+      },
+      "code": "import { test, expect } from '@playwright/test';\n\ntest.describe('FIG-001: Responsive layout across mobile & tablet', () => {\n  test('should verify responsive layout across mobile & tablet', async ({ page, request }) => {\n    // Setup telemetry context\n    await page.goto('/checkout');\n    await expect(page.locator('#keel-app-root')).toBeVisible();\n\n    // Execute test steps for UI / E2E\n    const paymentForm = page.locator('[data-testid=\"payment-form\"]');\n    await expect(paymentForm).toBeVisible();\n\n    // Trigger test action\n    await page.fill('[data-testid=\"card-input\"]', '4111222233334444');\n    await page.click('[data-testid=\"submit-payment\"]');\n\n    // Assertion verified for FIG-001\n    await expect(page.locator('.toast-notification')).toContainText('Processed');\n  });\n});"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+experiment_id,experiment_name,variant,audience,sample_size,primary_metric,conversion_count,conversion_rate_percent,period
+AB-001,Login CTA wording,Control: Sign In,All portal users,500,Successful login,410,82.0,2026-09-15 to 2026-09-21
+AB-001,Login CTA wording,Variant: Log In to School,All portal users,510,Successful login,428,83.9,2026-09-15 to 2026-09-21
+AB-002,Fee reminder placement,Control: Dashboard banner,Parents,420,Invoice viewed,230,54.8,2026-09-22 to 2026-09-28
+AB-002,Fee reminder placement,Variant: Dashboard card,Parents,430,Invoice viewed,267,62.1,2026-09-22 to 2026-09-28
+AB-003,Attendance save feedback,Control: Toast only,Teachers,160,Successful save,145,90.6,2026-09-29 to 2026-10-05

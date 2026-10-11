@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KEEL — PRDs & Specs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/mermaid.min.js"></script>
+</head>
+<body>
+
+  <!-- Full App Viewport Container -->
+  <div class="app-viewport">
+
+    <!-- ========================================================================= -->
+    <!-- MAIN WORKSPACE CONTENT (Sidebar Removed)                                  -->
+    <!-- ========================================================================= -->
+    <main class="main-content">
+
+      <!-- TOP SEARCH & HEADER BAR -->
+      <header class="top-header">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <div class="brand-logo" title="KEEL">
+            <svg class="keel-logo-icon" width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M4.5 4.5L11 12L4.5 19.5" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12.5 4.5L19 12L12.5 19.5" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="brand-name">KEEL</span>
+          </div>
+          <div class="search-bar">
+            <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" id="globalSearchInput" class="search-input" placeholder="Search PRDs, specs, features, or ask anything..." />
+            <span class="kbd-shortcut">⌘ K</span>
+          </div>
+        </div>
+
+
+        <div class="header-actions">
+          <button class="btn-subtle" id="btnShare" title="Share PRD">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 14v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/>
+              <polyline points="16 8 12 4 8 8"/>
+              <line x1="12" y1="4" x2="12" y2="16"/>
+            </svg>
+            <span>Share</span>
+          </button>
+
+          <button class="btn-subtle" id="btnVersionSelect" title="Select Version">
+            <span>v1.2</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+
+          <button class="btn-subtle" id="btnExport" title="Export PRD">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Export</span>
+          </button>
+
+          <button class="btn-primary-blue" id="btnNewPRD">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>New PRD</span>
+          </button>
+
+          <button class="btn-icon" id="btnNotifications" title="Notifications">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+          </button>
+
+          <div class="user-avatar-circle" id="userProfileBtn" title="Sharad Agnihotri">
+            <span>S</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- HERO BANNER CARD -->
+      <section class="hero-card">
+        <div class="hero-left">
+          <div class="hero-doc-icon">
+            <svg width="34" height="38" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="9" y1="13" x2="15" y2="13"/>
+              <line x1="9" y1="17" x2="15" y2="17"/>
+            </svg>
+          </div>
+          <div class="hero-text-block">
+            <span class="hero-overline">PRODUCT DOCUMENTATION</span>
+            <h1 class="hero-title">PRDs & Specs</h1>
+            <p class="hero-desc">
+              Turn ideas into structured, actionable product documentation.<br>
+              Generate, refine, and keep your PRDs, specs, and related artifacts in one place.
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-center-visual">
+          <img src="/static/hero-glass-cards-exact.png" alt="PRD glass layers" class="hero-glass-img" />
+        </div>
+
+        <div class="hero-right-callout">
+          <h3 class="callout-title">From idea to execution</h3>
+          <p class="callout-desc">AI-powered PRDs, specs, user flows and more, using your real product data.</p>
+        </div>
+      </section>
+
+      <!-- FILTER / CATEGORY PILLS BAR -->
+      <nav class="filter-tabs-row" id="filterTabsRow">
+        <button class="filter-tab" data-filter="all">All Documents</button>
+        <button class="filter-tab active" data-filter="prd">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          PRD
+        </button>
+        <button class="filter-tab" data-filter="tech-specs">Technical Specs</button>
+        <button class="filter-tab" data-filter="user-stories">User Stories</button>
+        <button class="filter-tab" data-filter="design-specs">Design Specs</button>
+        <button class="filter-tab" data-filter="api-specs">API Specs</button>
+        <button class="filter-tab" data-filter="research">Research</button>
+        <button class="filter-tab" data-filter="templates">Templates</button>
+      </nav>
+
+      <!-- THREE-COLUMN WORKSPACE GRID -->
+      <div class="workspace-tri-grid">
+
+        <!-- COLUMN 1: DOCUMENTS LIST PANEL -->
+        <section class="panel-card doc-list-panel">
+          <div class="panel-header-row">
+            <h2 class="panel-heading">Documents</h2>
+            <button class="btn-panel-action" id="btnAddDocument" title="New Document">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+
+          <!-- Document Search Box -->
+          <div class="doc-search-box">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#717f96" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="docListSearch" placeholder="Search documents..." />
+          </div>
+
+          <!-- Scrollable Documents List -->
+          <div class="doc-list-scrollable" id="docItemsContainer">
+
+            <!-- Pinned Section -->
+            <div class="doc-group-label">Pinned</div>
+
+            <!-- Item 1: Payment System Revamp -->
+            <div class="doc-item" data-doc-id="payment-revamp">
+              <div class="doc-badge-icon badge-amber">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <div class="doc-item-info">
+                <div class="doc-item-title">Payment System Revamp</div>
+                <div class="doc-item-meta">PRD • v1.2 • 2 days ago</div>
+              </div>
+              <button class="doc-item-menu" title="Options">⋮</button>
+            </div>
+
+            <!-- Item 2: Mobile App v2.0 -->
+            <div class="doc-item" data-doc-id="mobile-app">
+              <div class="doc-badge-icon badge-purple">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <div class="doc-item-info">
+                <div class="doc-item-title">Mobile App v2.0</div>
+                <div class="doc-item-meta">PRD • v1.0 • 1 week ago</div>
+              </div>
+              <button class="doc-item-menu" title="Options">⋮</button>
+            </div>
+
+            <!-- Recent Section -->
+            <div class="doc-group-label">Recent</div>
+
+            <!-- Item 3: Payment Gateway (ACTIVE) -->
+            <div class="doc-item active" data-doc-id="payment-gateway">
+              <div class="doc-badge-icon badge-blue">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <div class="doc-item-info">
+                <div class="doc-item-title">Payment Gateway</div>
+                <div class="doc-item-meta">PRD • v0.9 • Today</div>
+              </div>
+              <button class="doc-item-menu" title="Options">⋮</button>
+            </div>
+
+            <!-- Item 4: Student Portal -->
+            <div class="doc-item" data-doc-id="student-portal">
+              <div class="doc-badge-icon badge-amber">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <div class="doc-item-info">
+                <div class="doc-item-title">Student Portal</div>
+                <div class="doc-item-meta">PRD • v1.1 • 3 days ago</div>
+              </div>
+              <button class="doc-item-menu" title="Options">⋮</button>
+            </div>
+
+            <!-- Item 5: Attendance AI -->
+            <div class="doc-item" data-doc-id="attendance-ai">
+              <div class="doc-badge-icon badge-blue-light">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <div class="doc-item-info">
+                <div class="doc-item-title">Attendance AI</div>
+                <div class="doc-item-meta">Spec • v0.8 • 1 week ago</div>
+              </div>
+              <button class="doc-item-menu" title="Options">⋮</button>
+            </div>
+
+            <!-- Item 6: Notification System -->
+            <div class="doc-item" data-doc-id="notification-system">
+              <div class="doc-badge-icon badge-purple">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <div class="doc-item-info">
+                <div class="doc-item-title">Notification System</div>
+                <div class="doc-item-meta">Spec • v1.0 • 1 week ago</div>
+              </div>
+              <button class="doc-item-menu" title="Options">⋮</button>
+            </div>
+
+            <!-- Item 7: Analytics Dashboard -->
+            <div class="doc-item" data-doc-id="analytics-dashboard">
+              <div class="doc-badge-icon badge-amber">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <div class="doc-item-info">
+                <div class="doc-item-title">Analytics Dashboard</div>
+                <div class="doc-item-meta">PRD • v1.3 • 2 weeks ago</div>
+              </div>
+              <button class="doc-item-menu" title="Options">⋮</button>
+            </div>
+
+            <!-- Item 8: Role & Access Control -->
+            <div class="doc-item" data-doc-id="role-access">
+              <div class="doc-badge-icon badge-green">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <div class="doc-item-info">
+                <div class="doc-item-title">Role & Access Control</div>
+                <div class="doc-item-meta">Spec • v0.6 • 2 weeks ago</div>
+              </div>
+              <button class="doc-item-menu" title="Options">⋮</button>
+            </div>
+
+            <!-- Item 9: Exam Management -->
+            <div class="doc-item" data-doc-id="exam-management">
+              <div class="doc-badge-icon badge-green">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <div class="doc-item-info">
+                <div class="doc-item-title">Exam Management</div>
+                <div class="doc-item-meta">PRD • v1.0 • 3 weeks ago</div>
+              </div>
+              <button class="doc-item-menu" title="Options">⋮</button>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- COLUMN 2: DOCUMENT VIEW PANEL -->
+        <section class="panel-card doc-view-panel" id="documentViewPanel">
+
+          <!-- View Header -->
+          <div class="doc-view-header">
+            <div class="doc-header-left">
+              <div class="doc-title-row">
+                <h2 class="doc-main-title" id="activeDocTitle">Payment Gateway – PRD</h2>
+                <span class="badge-status-amber" id="activeDocStatusBadge">
+                  <span class="status-dot-amber"></span> In Progress
+                </span>
+              </div>
+              <div class="doc-sub-meta">
+                <span class="version-tag">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span id="activeDocVersion">v0.9</span>
+                </span>
+                <span class="meta-separator">•</span>
+                <span id="activeDocUpdated">Last updated 2 hours ago</span>
+                <span class="meta-separator">•</span>
+                <div class="owner-pill">
+                  <img src="/static/sharad-avatar-exact.png" alt="Sharad Agnihotri" class="owner-avatar-img" />
+                  <span id="activeDocOwner">Sharad Agnihotri</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="doc-header-right">
+              <button class="btn-subtle" id="btnEditDoc" title="Edit Document">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                <span>Edit</span>
+              </button>
+              <button class="btn-subtle btn-dots" id="btnMoreDocActions" title="More options">
+                ···
+              </button>
+            </div>
+          </div>
+
+          <!-- Document Sub-Tabs -->
+          <div class="doc-subtabs-row" id="docSubtabsRow">
+            <button class="subtab-btn active" data-subtab="document">Document</button>
+            <button class="subtab-btn" data-subtab="requirements">Requirements</button>
+            <button class="subtab-btn" data-subtab="user-flow">User Flow</button>
+            <button class="subtab-btn" data-subtab="tech-specs">Technical Specs</button>
+            <button class="subtab-btn" data-subtab="related-files">Related Files</button>
+          </div>
+
+          <!-- Document Body Content Container -->
+          <div class="doc-body-scroll" id="docBodyContainer">
+
+            <!-- Subtab View: DOCUMENT -->
+            <div class="subtab-pane active" id="pane-document">
+
+              <!-- Document Identity Box -->
+              <div class="doc-identity-box">
+                <div class="identity-left">
+                  <div class="identity-icon-card">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="5" width="20" height="14" rx="2"/>
+                      <line x1="2" y1="10" x2="22" y2="10"/>
+                    </svg>
+                  </div>
+                  <div class="identity-text">
+                    <h3 class="identity-heading" id="idBoxTitle">Product Requirements Document</h3>
+                    <div class="identity-subtitle" id="idBoxSub">Payment Gateway System</div>
+                    <p class="identity-desc" id="idBoxDesc">Enable secure, reliable and seamless payments for students, parents and staff.</p>
+                  </div>
+                </div>
+
+                <div class="identity-meta-grid">
+                  <div class="meta-grid-row">
+                    <span class="meta-label">Version</span>
+                    <span class="meta-val" id="metaValVersion">v0.9</span>
+                  </div>
+                  <div class="meta-grid-row">
+                    <span class="meta-label">Last Updated</span>
+                    <span class="meta-val" id="metaValUpdated">Oct 9, 2026</span>
+                  </div>
+                  <div class="meta-grid-row">
+                    <span class="meta-label">Owner</span>
+                    <span class="meta-val" id="metaValOwner">Sharad Agnihotri</span>
+                  </div>
+                  <div class="meta-grid-row">
+                    <span class="meta-label">Status</span>
+                    <span class="meta-val status-val-amber" id="metaValStatus">
+                      <span class="amber-dot-small"></span> In Progress
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section 1: Problem -->
+              <div class="doc-section">
+                <h3 class="doc-sec-title">1. Problem</h3>
+                <p class="doc-sec-body" id="secProblemText">
+                  The current payment system has high failure rates, no unified view of transactions, and poor user experience. Students and parents face issues during fee payment, leading to support tickets and delayed collections.
+                </p>
+              </div>
+
+              <!-- Section 2: Goals -->
+              <div class="doc-section">
+                <h3 class="doc-sec-title">2. Goals</h3>
+                <ul class="doc-sec-bullets" id="secGoalsList">
+                  <li>Provide a seamless and secure payment experience</li>
+                  <li>Reduce payment failure rate to &lt; 2%</li>
+                  <li>Support multiple payment methods (UPI, Cards, Netbanking, Wallets)</li>
+                  <li>Real-time transaction tracking and notifications</li>
+                  <li>Integrate with accounting and student management modules</li>
+                </ul>
+              </div>
+
+              <!-- Section 3: Target Users -->
+              <div class="doc-section">
+                <h3 class="doc-sec-title">3. Target Users</h3>
+                <div class="target-users-grid" id="secUsersGrid">
+
+                  <!-- Card 1: Students -->
+                  <div class="user-card">
+                    <div class="user-card-avatar avatar-blue">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </div>
+                    <div class="user-card-content">
+                      <div class="user-card-title">Students</div>
+                      <div class="user-card-role">Pay fees, view receipts</div>
+                      <span class="tag-primary-user">Primary User</span>
+                    </div>
+                  </div>
+
+                  <!-- Card 2: Parents -->
+                  <div class="user-card">
+                    <div class="user-card-avatar avatar-orange">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </div>
+                    <div class="user-card-content">
+                      <div class="user-card-title">Parents</div>
+                      <div class="user-card-role">Make payments, track status</div>
+                      <span class="tag-primary-user">Primary User</span>
+                    </div>
+                  </div>
+
+                  <!-- Card 3: Admin Staff -->
+                  <div class="user-card">
+                    <div class="user-card-avatar avatar-green">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </div>
+                    <div class="user-card-content">
+                      <div class="user-card-title">Admin Staff</div>
+                      <div class="user-card-role">Reconcile payments, handle issues</div>
+                      <span class="tag-secondary-user">Secondary User</span>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- Section 4: Solution Overview -->
+              <div class="doc-section">
+                <h3 class="doc-sec-title">4. Solution Overview</h3>
+                <p class="doc-sec-body" id="secSolutionText">
+                  Build a unified payment gateway module integrated with trusted providers (Razorpay/Stripe) with real-time status updates, automated receipt generation, and reconciliation with the school management system.
+                </p>
+              </div>
+
+            </div>
+
+            <!-- Subtab View: REQUIREMENTS -->
+            <div class="subtab-pane" id="pane-requirements">
+              <div class="doc-section">
+                <h3 class="doc-sec-title">Functional Requirements</h3>
+                <div class="requirements-table" id="requirementsList">
+                  <div class="req-row">
+                    <span class="req-badge req-must">MUST</span>
+                    <div class="req-detail">
+                      <strong>Multi-Provider Routing</strong>
+                      <p>Intelligently switch between Razorpay and Stripe if one provider experiences uptime degradation (>300ms latency or &lt;95% success rate).</p>
+                    </div>
+                  </div>
+                  <div class="req-row">
+                    <span class="req-badge req-must">MUST</span>
+                    <div class="req-detail">
+                      <strong>Instant Webhook Reconciler</strong>
+                      <p>Guarantee idempotent processing of server-to-server webhook callbacks with zero double-charge state inconsistency.</p>
+                    </div>
+                  </div>
+                  <div class="req-row">
+                    <span class="req-badge req-should">SHOULD</span>
+                    <div class="req-detail">
+                      <strong>Automated GST Tax Invoicing</strong>
+                      <p>Generate compliant PDF fee invoices dispatched directly to parent registered WhatsApp and email within 30 seconds.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Subtab View: USER FLOW -->
+            <div class="subtab-pane" id="pane-user-flow">
+              <div class="doc-section">
+                <h3 class="doc-sec-title">Interactive Visual User Journey</h3>
+                <div class="mermaid-diagram-card">
+                  <div class="mermaid" id="userFlowMermaid">
+flowchart TD
+    A([Parent Selects Student Fee]) --> B{Payment Provider Available?}
+    B -- Yes --> C[Redirect to Secure Hosted Checkout]
+    B -- No Fallback --> D[Route to Secondary Gateway Stripe]
+    C --> E[User Authenticates UPI / Card]
+    D --> E
+    E --> F{Gateway Success Response?}
+    F -- 200 OK --> G[Auto Generate GST PDF Receipt]
+    F -- Timeout/Fail --> H[Instant Reversal & Sync Webhook]
+    G --> I([Push SMS & WhatsApp Confirmation])
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Subtab View: TECHNICAL SPECS -->
+            <div class="subtab-pane" id="pane-tech-specs">
+              <div class="doc-section">
+                <h3 class="doc-sec-title">API Endpoints & Architecture</h3>
+                <div class="spec-card">
+                  <div class="spec-endpoint">
+                    <span class="http-badge post">POST</span>
+                    <code>/api/v1/payments/initiate</code>
+                    <span class="spec-desc">Initiates transaction token with rate-limit 120 req/min</span>
+                  </div>
+                  <div class="spec-endpoint">
+                    <span class="http-badge post">POST</span>
+                    <code>/api/v1/payments/webhook</code>
+                    <span class="spec-desc">Secure HMAC-SHA256 verified callback listener</span>
+                  </div>
+                  <div class="spec-endpoint">
+                    <span class="http-badge get">GET</span>
+                    <code>/api/v1/payments/status/{transaction_id}</code>
+                    <span class="spec-desc">Real-time polling and SSE status streamer</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Subtab View: RELATED FILES -->
+            <div class="subtab-pane" id="pane-related-files">
+              <div class="doc-section">
+                <h3 class="doc-sec-title">Ingested Source Evidence (School Management System)</h3>
+                <div class="files-grid" id="relatedFilesGrid">
+                  <div class="source-file-chip">
+                    <span class="file-ext-badge">CSV</span>
+                    <span class="file-name">Support_Tickets_Dump.csv (142 Tickets)</span>
+                  </div>
+                  <div class="source-file-chip">
+                    <span class="file-ext-badge">CSV</span>
+                    <span class="file-name">PRD_Payment_Gateway_v0.9.csv</span>
+                  </div>
+                  <div class="source-file-chip">
+                    <span class="file-ext-badge">CSV</span>
+                    <span class="file-name">Payment_API_Spec.csv</span>
+                  </div>
+                  <div class="source-file-chip">
+                    <span class="file-ext-badge">CSV</span>
+                    <span class="file-name">Telemetry_Gateway_Latency.csv</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- COLUMN 3: PRD COPILOT PANEL -->
+        <section class="panel-card copilot-panel" id="prdCopilotPanel">
+
+          <!-- Copilot Header -->
+          <div class="copilot-header">
+            <div class="copilot-identity">
+              <div class="copilot-icon-badge">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="2" x2="12" y2="22"/>
+                  <line x1="17" y1="5" x2="17" y2="19"/>
+                  <line x1="7" y1="8" x2="7" y2="16"/>
+                  <line x1="22" y1="11" x2="22" y2="13"/>
+                  <line x1="2" y1="11" x2="2" y2="13"/>
+                </svg>
+              </div>
+              <div class="copilot-title-box">
+                <div class="copilot-heading">PRD Copilot</div>
+                <div class="copilot-status">
+                  <span class="green-online-dot"></span> Online
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Segmented Tab Selector -->
+          <div class="copilot-tabs-seg">
+            <button class="copilot-seg-btn active" data-tab="chat">Chat</button>
+            <button class="copilot-seg-btn" data-tab="actions">Actions</button>
+            <button class="copilot-seg-btn" data-tab="templates">Templates</button>
+          </div>
+
+          <!-- Chat Conversation Scroll Area -->
+          <div class="copilot-chat-scroll" id="copilotChatScroll">
+
+            <!-- User Query Bubble -->
+            <div class="chat-bubble-user">
+              Help me improve the problem statement using the data from support tickets.
+            </div>
+
+            <!-- Copilot Response Group -->
+            <div class="chat-copilot-group">
+              <div class="copilot-msg-avatar">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
+                  <line x1="12" y1="2" x2="12" y2="22"/>
+                  <line x1="17" y1="5" x2="17" y2="19"/>
+                  <line x1="7" y1="8" x2="7" y2="16"/>
+                </svg>
+              </div>
+
+              <div class="copilot-msg-content">
+                <p class="copilot-text-lead">
+                  Based on 142 support tickets from the last 30 days, here's an enhanced problem statement with key pain points and data:
+                </p>
+
+                <!-- Data Card: Top Issues from Support Tickets -->
+                <div class="ticket-stats-card">
+                  <div class="stats-card-heading">Top Issues from Support Tickets</div>
+
+                  <!-- Bar 1 -->
+                  <div class="stat-bar-row">
+                    <span class="stat-label">Payment failure (UPI)</span>
+                    <div class="stat-bar-track">
+                      <div class="stat-bar-fill" style="width: 80%;"></div>
+                    </div>
+                    <span class="stat-percentage">38%</span>
+                  </div>
+
+                  <!-- Bar 2 -->
+                  <div class="stat-bar-row">
+                    <span class="stat-label">Transaction not reflecting</span>
+                    <div class="stat-bar-track">
+                      <div class="stat-bar-fill" style="width: 58%;"></div>
+                    </div>
+                    <span class="stat-percentage">28%</span>
+                  </div>
+
+                  <!-- Bar 3 -->
+                  <div class="stat-bar-row">
+                    <span class="stat-label">Double payment</span>
+                    <div class="stat-bar-track">
+                      <div class="stat-bar-fill" style="width: 25%;"></div>
+                    </div>
+                    <span class="stat-percentage">12%</span>
+                  </div>
+
+                  <!-- Bar 4 -->
+                  <div class="stat-bar-row">
+                    <span class="stat-label">Refund delays</span>
+                    <div class="stat-bar-track">
+                      <div class="stat-bar-fill" style="width: 23%;"></div>
+                    </div>
+                    <span class="stat-percentage">11%</span>
+                  </div>
+
+                  <!-- Bar 5 -->
+                  <div class="stat-bar-row">
+                    <span class="stat-label">Invalid error messages</span>
+                    <div class="stat-bar-track">
+                      <div class="stat-bar-fill" style="width: 15%;"></div>
+                    </div>
+                    <span class="stat-percentage">7%</span>
+                  </div>
+                </div>
+
+                <!-- Suggested Problem Statement Card -->
+                <div class="suggested-statement-card">
+                  <div class="suggested-heading">Suggested Problem Statement</div>
+                  <p class="suggested-text" id="suggestedProblemStatementContent">
+                    Students and parents face frequent payment failures (38% of support tickets), delayed transaction status (28%), and issues like double payments and unclear error messages, leading to low trust and increased support burden.
+                  </p>
+                  <button class="btn-use-version" id="btnUseThisVersion">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Use this version</span>
+                  </button>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Dynamic Messages Stream Container -->
+            <div id="dynamicChatMessages"></div>
+
+          </div>
+
+          <!-- Quick Action Prompt Pills (2x2 Grid) -->
+          <div class="quick-prompts-grid">
+            <button class="quick-prompt-btn" id="btnGenStories">Generate user stories</button>
+            <button class="quick-prompt-btn" id="btnCreateSpecs">Create technical specs</button>
+            <button class="quick-prompt-btn" id="btnAddMetrics">Add success metrics</button>
+            <button class="quick-prompt-btn" id="btnShowTickets">Show related tickets</button>
+          </div>
+
+          <!-- Chat Input Bar -->
+          <form class="copilot-input-form" id="copilotChatForm">
+            <button type="button" class="btn-attach" id="btnAttachment" title="Attach context file">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+              </svg>
+            </button>
+            <input type="text" id="copilotQueryInput" class="copilot-input-text" placeholder="Ask anything about this PRD..." />
+            <button type="submit" class="btn-send-round" id="btnSendChat" title="Send query">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </form>
+
+        </section>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Settings / Modals -->
+  <div class="modal-overlay" id="apiKeyModal" style="display: none;">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">AI Engine Settings</h3>
+        <button class="btn-close-modal" id="btnCloseModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Configure local inference via Qwen 4B (Ollama) or add optional cloud API keys.</p>
+        <div class="form-group">
+          <label for="providerSelect">Provider</label>
+          <select id="providerSelect" class="form-select">
+            <option value="qwen">Qwen 4B (Local Laptop via Ollama)</option>
+            <option value="gemini">Google Gemini API</option>
+            <option value="openai">OpenAI GPT-4o</option>
+            <option value="groq">Groq Llama 3</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="apiKeyInput">API Key (Leave empty for local Qwen)</label>
+          <input type="password" id="apiKeyInput" class="form-input" placeholder="sk-... or AIza..." />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-subtle" id="btnCancelModal">Cancel</button>
+        <button class="btn-primary-blue" id="btnSaveKey">Save Configuration</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create New PRD Modal -->
+  <div class="modal-overlay" id="newPrdModal" style="display: none;">
+    <div class="modal-box" style="max-width: 560px;">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 9px;">
+          <div style="width: 28px; height: 28px; border-radius: 8px; background: rgba(59, 130, 246, 0.18); display: flex; align-items: center; justify-content: center; color: #60a5fa;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+          </div>
+          <div>
+            <h3 class="modal-title" style="margin: 0; font-size: 15px; font-weight: 700;">Create New PRD</h3>
+            <p class="modal-desc" style="margin: 0; font-size: 11px; color: var(--text-muted);">Author a new Product Requirements Document with live specs & user flows</p>
+          </div>
+        </div>
+        <button class="btn-close-modal" id="btnCloseNewPrdModal" title="Close">✕</button>
+      </div>
+
+      <div class="modal-body" style="gap: 12px; max-height: 68vh; overflow-y: auto; padding-right: 4px;">
+        <!-- Quick Starter Template Chips -->
+        <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap; padding-bottom: 2px;">
+          <span style="font-size: 10px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Templates:</span>
+          <button type="button" class="btn-subtle" id="templateAdmissionsBtn" style="padding: 3px 8px; font-size: 11px;">Admissions Copilot</button>
+          <button type="button" class="btn-subtle" id="templateLibraryBtn" style="padding: 3px 8px; font-size: 11px;">Library Auto-Checkout</button>
+          <button type="button" class="btn-subtle" id="templateTransportBtn" style="padding: 3px 8px; font-size: 11px;">Campus Bus GPS</button>
+        </div>
+
+        <div class="form-group">
+          <label for="newPrdTitle">Document Title <span style="color:#f43f5e;">*</span></label>
+          <input type="text" id="newPrdTitle" class="form-input" placeholder="e.g. Admissions AI Copilot" required />
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div class="form-group">
+            <label for="newPrdType">Document Type</label>
+            <select id="newPrdType" class="form-select">
+              <option value="prd">PRD (Product Requirements)</option>
+              <option value="tech-specs">Technical Spec</option>
+              <option value="api-specs">API & Security Spec</option>
+              <option value="user-stories">User Stories</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="newPrdVersion">Target Version</label>
+            <input type="text" id="newPrdVersion" class="form-input" value="v1.0" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="newPrdSub">Subtitle / System Scope</label>
+          <input type="text" id="newPrdSub" class="form-input" placeholder="e.g. Automated Student Document Verification & Scoring" />
+        </div>
+
+        <div class="form-group">
+          <label for="newPrdProblem">Problem Statement</label>
+          <textarea id="newPrdProblem" class="form-input" rows="3" style="resize: vertical; font-family: inherit; line-height: 1.4;" placeholder="Describe what pain points or inefficiencies students/staff face..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="newPrdGoals">Key Goals & Metrics (one per line)</label>
+          <textarea id="newPrdGoals" class="form-input" rows="3" style="resize: vertical; font-family: inherit; line-height: 1.4;" placeholder="1. Reduce processing time by 75%&#10;2. Real-time applicant status notifications&#10;3. Zero manual data entry backlogs"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="newPrdOwner">Document Owner</label>
+          <input type="text" id="newPrdOwner" class="form-input" value="Sharad Agnihotri" />
+        </div>
+      </div>
+
+      <div class="modal-footer" style="border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 12px;">
+        <button class="btn-subtle" id="btnCancelNewPrd">Cancel</button>
+        <button class="btn-primary-blue" id="btnSubmitNewPrd">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Create & Open PRD</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden File Input for Attachments & New PRD Upload -->
+  <input type="file" id="universalFileInput" multiple hidden />
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

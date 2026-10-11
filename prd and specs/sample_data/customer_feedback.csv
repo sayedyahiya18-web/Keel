@@ -1,0 +1,6 @@
+Feedback_ID,Customer_Segment,NPS_Rating,Feature_Area,Feedback_Text
+FB-101,Enterprise,3,Onboarding,The 6-step signup wizard takes way too long and keeps freezing on step 4. Our team almost gave up.
+FB-102,Startup,4,Reporting,Export to CSV is missing column headers and frequently times out on large tables.
+FB-103,Pro,2,Onboarding,Why do I need to answer 15 corporate survey questions just to test the product? Let me skip it.
+FB-104,Enterprise,8,Analytics,"Love the core dashboard, but search filters reset whenever I switch views."
+FB-105,Startup,3,Reliability,"When an error happens, we get a blank white screen with error 500 instead of helpful instructions."
